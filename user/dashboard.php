@@ -8,11 +8,47 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'user') {
     exit;
 }
 
-// Mengambil semua produk dari database
-$query = mysqli_query($conn, "
-    SELECT * FROM products
-    ORDER BY created_at DESC
-");
+//mengambil data pengguna dari session
+$user_id = $_SESSION['id'];
+
+$query_profil = "SELECT nama, email, foto
+                 FROM users
+                 WHERE id = ?";
+
+$stmt_profil = mysqli_prepare($conn, $query_profil);
+mysqli_stmt_bind_param($stmt_profil, "i", $user_id);
+mysqli_stmt_execute($stmt_profil);
+
+$result_profil = mysqli_stmt_get_result($stmt_profil);
+$profil = mysqli_fetch_assoc($result_profil);
+
+$foto_profil = "";
+
+if (!empty($profil['foto'])) {
+    $nama_foto = basename($profil['foto']);
+    $path_foto = __DIR__ . "/../uploads/profil/" . $nama_foto;
+
+    if (is_file($path_foto)) {
+        $foto_profil = "../uploads/profil/" . $nama_foto;
+    }
+}
+
+//mengambil data produk dari database
+$keyword = trim($_GET['keyword'] ?? '');
+
+$sql = "SELECT * FROM products";
+$params = [];
+if ($keyword !== "") {
+    $sql .= " WHERE nama_produk LIKE ?";
+    $params[] = "%" . $keyword . "%";
+}
+$sql .= " ORDER BY created_at DESC";
+$stmt_produk = mysqli_prepare($conn, $sql);
+if (!empty($params)) {
+    mysqli_stmt_bind_param($stmt_produk, "s", $params[0]);
+}
+mysqli_stmt_execute($stmt_produk);
+$query = mysqli_stmt_get_result($stmt_produk);
 ?>
 
 <!DOCTYPE html>
@@ -23,7 +59,114 @@ $query = mysqli_query($conn, "
     <title>Katalog Produk - TokoKita</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
+
+<style>
+    .profil-menu {
+        position: relative;
+        display: inline-block;
+        float: right;
+    }
+
+    .profil-tombol {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        background: white;
+        cursor: pointer;
+    }
+
+    .profil-foto {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #eee;
+    }
+
+    .profil-dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 50px;
+        width: 210px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 10px;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .profil-menu:hover .profil-dropdown,
+    .profil-menu:focus-within .profil-dropdown {
+        display: block;
+    }
+
+    .profil-dropdown a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .profil-dropdown a:hover {
+        background: #f2f2f2;
+        border-radius: 6px;
+    }
+</style>
+
 <body>
+    <div class="profil-menu">
+
+    <button type="button" class="profil-tombol">
+
+        <?php if ($foto_profil != "") { ?>
+
+            <img src="<?php echo htmlspecialchars($foto_profil); ?>"
+                 class="profil-foto"
+                 alt="Foto Profil">
+
+        <?php } else { ?>
+
+            <span class="profil-foto"
+                  style="display:flex; align-items:center; justify-content:center; font-size:22px;">
+                👤
+            </span>
+
+        <?php } ?>
+
+        <span><?php echo htmlspecialchars($profil['nama']); ?></span>
+
+        <span>▼</span>
+
+    </button>
+
+    <div class="profil-dropdown">
+
+        <p>
+            <strong><?php echo htmlspecialchars($profil['nama']); ?></strong>
+            <br>
+            <small><?php echo htmlspecialchars($profil['email']); ?></small>
+        </p>
+
+        <hr>
+
+        <a href="../profil/index.php">👤 Profil Saya</a>
+
+        <a href="../profil/update_profil.php">✏️ Edit Profil</a>
+
+        <a href="../profil/ganti_password.php">🔒 Ganti Password</a>
+
+        <a href="../auth/logout.php">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+<div style="clear: both;"></div>
 
 <h1>Selamat Datang di TokoKita!</h1>
 
@@ -37,11 +180,21 @@ $query = mysqli_query($conn, "
     <li><a href="pesanan_saya.php">Pesanan Saya</a></li>
 </ul>
 
-<a href="../auth/logout.php">Logout</a>
-
 <hr>
 
 <h2>Katalog Produk</h2>
+<form method="GET" action="dashboard.php">
+    <input
+        type="text"
+        name="keyword"
+        placeholder="Cari nama produk..."
+        value="<?php echo htmlspecialchars($_GET['keyword'] ?? ''); ?>"
+    >
+
+    <button type="submit">Cari</button>
+
+    <a href="dashboard.php">Reset</a>
+</form><br>
 
 <?php
 if (mysqli_num_rows($query) > 0) {
@@ -87,7 +240,13 @@ if (mysqli_num_rows($query) > 0) {
     }
 
 } else {
-    echo "<p>Belum ada produk tersedia.</p>";
+    if ($keyword !== "") {
+        echo "<p>Produk dengan nama \"" .
+             htmlspecialchars($keyword) .
+             "\" tidak ditemukan.</p>";
+    } else {
+        echo "<p>Belum ada produk tersedia.</p>";
+    }
 }
 ?>
 

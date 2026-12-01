@@ -1,0 +1,98 @@
+
+<?php
+session_start();
+include "../config/database.php";
+
+//cek login
+if (!isset($_SESSION['id']) || !isset($_SESSION['role'])) {
+    header("Location: ../auth/login.php");
+    exit;
+}
+
+$user_id = $_SESSION['id'];
+$pesan = "";
+
+if (isset($_POST['ganti_password'])) {
+
+    $password_lama = $_POST['password_lama'];
+    $password_baru = $_POST['password_baru'];
+    $konfirmasi = $_POST['konfirmasi_password'];
+
+//mengambil password lama dari database
+    $query = "SELECT password FROM users WHERE id = ?";
+    $stmt = mysqli_prepare($conn, $query);
+
+    mysqli_stmt_bind_param($stmt, "i", $user_id);
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($result);
+
+    if (!$user || !password_verify($password_lama, $user['password'])) {
+        $pesan = "Password lama tidak sesuai!";
+    } elseif (strlen($password_baru) < 6) {
+        $pesan = "Password baru minimal 6 karakter!";
+    } elseif ($password_baru !== $konfirmasi) {
+        $pesan = "Konfirmasi password tidak cocok!";
+    } else {
+
+        //has untuk password baru
+        $hash_baru = password_hash($password_baru, PASSWORD_DEFAULT);
+
+        $update = mysqli_prepare(
+            $conn,
+            "UPDATE users SET password = ? WHERE id = ?"
+        );
+
+        mysqli_stmt_bind_param($update, "si", $hash_baru, $user_id);
+
+        if (mysqli_stmt_execute($update)) {
+
+            $pesan = "Password berhasil diperbarui!";
+
+        } else {
+
+            $pesan = "Gagal memperbarui password!";
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Ganti Password - TokoKita</title>
+</head>
+<body>
+
+    <h1>Ganti Password</h1>
+
+    <p><?php echo htmlspecialchars($pesan); ?></p>
+
+    <form method="POST">
+
+        <label>Password Lama</label><br>
+        <input type="password" name="password_lama" required>
+        <br><br>
+
+        <label>Password Baru</label><br>
+        <input type="password" name="password_baru" required>
+        <br><br>
+
+        <label>Konfirmasi Password Baru</label><br>
+        <input type="password" name="konfirmasi_password" required>
+        <br><br>
+
+        <button type="submit" name="ganti_password">
+            Simpan Password
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="index.php">Kembali ke Profil</a>
+
+</body>
+</html>
