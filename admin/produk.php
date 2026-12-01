@@ -71,7 +71,7 @@ $keyword = trim($_GET['keyword'] ?? '');
 <br><br>
 
 <a href="tambah_produk.php">+ Tambah Produk</a><br><br>
-<form method="GET" action="produk.php">
+<form method="GET" action="produk.php" class="search-form">
 
     <input type="text" name="keyword" placeholder="Cari nama atau ID produk..."
         value="<?php echo htmlspecialchars($keyword); ?>"
