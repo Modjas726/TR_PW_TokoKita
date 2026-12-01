@@ -35,10 +35,22 @@ $query_pesanan = mysqli_query($conn, "
 
 <body>
 
-<div class="navbar">
-    <h2>TokoKita Admin</h2>
-    <a href="../auth/logout.php">Logout</a>
-</div>
+<header class="tk-header">
+    <a href="index.php" class="tk-brand">
+        <span class="tk-brand-icon">🛍️</span>
+        <span class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Admin Panel</small>
+        </span></a>
+    <nav class="tk-nav">
+        <a href="index.php" class="active">🏠 Dashboard</a>
+        <a href="produk.php">📦 Kelola Produk</a>
+        <a href="pesanan.php">🧾 Kelola Pesanan</a>
+        <a href="pengguna.php">👥 Kelola Pengguna</a>
+        <a href="../auth/logout.php" class="tk-logout">🚪 Logout</a>
+
+    </nav>
+</header>
 
 <div class="container">
 
@@ -48,22 +60,9 @@ $query_pesanan = mysqli_query($conn, "
         <p>Anda login sebagai Administrator TokoKita.</p>
     </div>
 
-    <div class="statistik">
+    
 
-        <div class="card">
-            <h3>Total Produk</h3>
-            <h1><?php echo $produk['total']; ?></h1>
-        </div>
 
-        <div class="card">
-            <h3>Total Pengguna</h3>
-            <h1><?php echo $pengguna['total']; ?></h1>
-        </div>
-
-        <div class="card">
-            <h3>Total Pesanan</h3>
-            <h1><?php echo $pesanan['total']; ?></h1>
-        </div>
 
     </div>
 
