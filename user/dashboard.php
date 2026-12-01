@@ -1,3 +1,235 @@
+
+
+
+
+
+
+
+Lampiran pengguna
+
+TR_PW_TokoKita(2).zip
+File
+menu Profil
+menu Edit Profil
+menu Ganti PP
+menu Ganti Password
+bikinin css buat menu menu diatas sesuaikan dengan tema css yang tersedia yah, sama satulagi di dashboard user di ikon Profil buat agar hanya menampilkan gambar profile picture saja.
+
+
+
+
+
+
+
+
+
+
+Sudah kuubah langsung project TokoKita dari ZIP yang kamu kirim, dengan tetap mempertahankan tema CSS biru yang sudah tersedia.
+
+File project sudah dikemas ulang dan bisa langsung kamu unduh.
+
+Download TokoKita – CSS Menu Profil
+
+Perubahan yang sudah dilakukan
+Profile Generic Flat icon | Magnific (formerly Freepik)
+1. Ikon Profil di Dashboard User
+
+Hanya menampilkan foto profil.
+
+Nama dan tanda panah dihilangkan.
+
+Foto berbentuk lingkaran dengan border biru.
+
+Dropdown tetap muncul saat ikon diarahkan atau difokuskan.
+
+2. Menu Dropdown Profil
+
+Menu sekarang berisi:
+
+Profil
+
+Edit Profil
+
+Ganti PP
+
+Ganti Password
+
+Logout
+
+Setiap menu memiliki ikon dan efek hover sesuai tema TokoKita.
+
+3. Halaman Pengaturan Profil
+
+Halaman Profil, Edit Profil, Ganti Foto Profil, dan Ganti Password sudah diberi styling yang konsisten:
+
+Panel putih dengan shadow.
+
+Border dan radius yang seragam.
+
+Navigasi menu profil.
+
+Form input responsif.
+
+Tombol biru sesuai tema.
+
+Tampilan menyesuaikan layar HP.
+
+Cara memasangnya
+Extract ZIP yang sudah kuubah.
+
+Backup folder project TokoKita lama.
+
+Ganti folder project lama dengan folder dari ZIP baru.
+
+Jalankan kembali melalui XAMPP.
+
+Buka dashboard user dan coba klik foto profil.
+
+Aku juga sudah menjalankan pengecekan sintaks PHP pada file dashboard dan keempat halaman profil. Semuanya lolos tanpa syntax error.
+
+kirim copas codingannya tiap file nya
+
+
+
+
+
+Siap, ini coding lengkap per file dari project TokoKita yang tadi kuubah. Semua kode diambil dari ZIP hasil perubahan, jadi bukan contoh baru yang berbeda.
+
+Karena total kodenya cukup panjang, aku pisahkan menjadi file teks supaya kamu bisa buka, salin, lalu paste ke VSCode.
+
+1. CSS — assets/style.css
+📄 Buka coding style.css
+
+CSS ini berisi:
+
+Tema biru yang sudah ada.
+
+Dropdown menu profil.
+
+Foto profil berbentuk lingkaran.
+
+Styling menu Profil, Edit Profil, Ganti PP, Ganti Password.
+
+Styling form dan tampilan responsif.
+
+Catatan: File ini sudah berisi CSS lama sekaligus CSS tambahan, jadi bisa menggantikan assets/style.css yang lama.
+
+2. Dashboard User — user/dashboard.php
+📄 Buka coding dashboard.php
+
+Sudah mencakup:
+
+Foto profil saja pada ikon menu.
+
+Dropdown menu profil.
+
+Link ke empat menu pengaturan profil.
+
+Menu Logout.
+
+Katalog produk dan pencarian produk yang sudah ada.
+
+3. Halaman Profil — profil/index.php
+📄 Buka coding index.php
+
+Menampilkan informasi akun, foto profil, nama, email, nomor HP, alamat, dan role pengguna.
+
+4. Edit Profil — profil/update_profil.php
+📄 Buka coding update_profil.php
+
+Berisi form untuk mengubah nama, email, nomor HP, dan alamat. Proses update database tetap disertakan.
+
+5. Ganti PP — profil/upload_foto.php
+📄 Buka coding upload_foto.php
+
+Berisi proses upload foto profil, validasi format JPG/PNG/WEBP, batas ukuran 2 MB, dan penyimpanan foto ke database.
+
+6. Ganti Password — profil/ganti_password.php
+📄 Buka coding ganti_password.php
+
+Berisi form password lama, password baru, konfirmasi password, serta proses validasi dan update password.
+
+Semua coding dalam satu file
+Kalau mau langsung buka seluruh coding sekaligus:
+
+Buka Coding TokoKita – Semua File Menu Profil (.txt)
+
+Di dalamnya sudah ada penanda nama file masing-masing, jadi tinggal cari nama file yang ingin kamu salin.
+
+Urutan pemasangan: style.css → dashboard.php → empat file di folder profil. Pastikan setiap kode ditempel ke file yang sesuai, jangan digabung menjadi satu file PHP.
+
+
+style.css.txt
+Dokumen
+
+dashboard.php.txt
+Dokumen
+
+index.php.txt
+Dokumen
+
+update_profil.php.txt
+Dokumen
+
+upload_foto.php.txt
+Dokumen
+
+ganti_password.php.txt
+Dokumen
+
+Coding_TokoKita_MenuProfil_per_file.txt
+Dokumen
+Tampilkan lebih sedikit
+ini tinggal hapus tempel doang?
+Iya, tinggal hapus coding lama lalu tempel coding yang baru, tapi jangan semuanya sekaligus ya.
+
+Urutannya:
+
+Buka project TokoKita di VSCode.
+
+Backup project lama dulu.
+
+Buka file sesuai path yang kuberikan.
+
+Tekan Ctrl + A untuk memilih semua coding lama.
+
+Hapus, lalu paste coding baru dari file teks.
+
+Tekan Ctrl + S untuk menyimpan.
+
+File yang diganti
+File
+
+Tindakan
+
+assets/style.css
+
+Ganti seluruh isi
+
+user/dashboard.php
+
+Ganti seluruh isi
+
+profil/index.php
+
+Ganti seluruh isi
+
+profil/update_profil.php
+
+Ganti seluruh isi
+
+profil/upload_foto.php
+
+Ganti seluruh isi
+
+profil/ganti_password.php
+
+Ganti seluruh isi
+
+Penting: Jangan hapus folder uploads, database, atau file lain yang tidak disebutkan. Coding PHP yang kuberikan sudah mencakup proses backend dari project sebelumnya, jadi tidak perlu membuat proses baru lagi.
+
+Setelah semua diganti, jalankan XAMPP dan coba buka dashboard user. Kalau foto profil dan menu dropdown muncul, berarti perubahan sudah terpasang.
+
 <?php
 session_start();
 include "../config/database.php";
@@ -60,108 +292,31 @@ $query = mysqli_stmt_get_result($stmt_produk);
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 
-<style>
-    .profil-menu {
-        position: relative;
-        display: inline-block;
-        float: right;
-    }
-
-    .profil-tombol {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        border: 1px solid #ddd;
-        border-radius: 25px;
-        background: white;
-        cursor: pointer;
-    }
-
-    .profil-foto {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        object-fit: cover;
-        background: #eee;
-    }
-
-    .profil-dropdown {
-        display: none;
-        position: absolute;
-        right: 0;
-        top: 50px;
-        width: 210px;
-        background: white;
-        border: 1px solid #ddd;
-        border-radius: 10px;
-        padding: 10px;
-        z-index: 1000;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-
-    .profil-menu:hover .profil-dropdown,
-    .profil-menu:focus-within .profil-dropdown {
-        display: block;
-    }
-
-    .profil-dropdown a {
-        display: block;
-        padding: 10px;
-        text-decoration: none;
-        color: #333;
-    }
-
-    .profil-dropdown a:hover {
-        background: #f2f2f2;
-        border-radius: 6px;
-    }
-</style>
-
 <body>
     <div class="profil-menu">
 
-    <button type="button" class="profil-tombol">
-
+    <button type="button" class="profil-tombol" aria-label="Buka menu profil" title="Menu Profil">
         <?php if ($foto_profil != "") { ?>
-
             <img src="<?php echo htmlspecialchars($foto_profil); ?>"
                  class="profil-foto"
                  alt="Foto Profil">
-
         <?php } else { ?>
-
-            <span class="profil-foto"
-                  style="display:flex; align-items:center; justify-content:center; font-size:22px;">
-                👤
-            </span>
-
+            <span class="profil-foto" aria-label="Foto profil belum tersedia"
+                  style="display:flex; align-items:center; justify-content:center; font-size:22px;">👤</span>
         <?php } ?>
-
-        <span><?php echo htmlspecialchars($profil['nama']); ?></span>
-
-        <span>▼</span>
-
     </button>
 
     <div class="profil-dropdown">
-
-        <p>
+        <p class="profil-identitas">
             <strong><?php echo htmlspecialchars($profil['nama']); ?></strong>
-            <br>
             <small><?php echo htmlspecialchars($profil['email']); ?></small>
         </p>
 
-        <hr>
-
-        <a href="../profil/index.php">👤 Profil Saya</a>
-
-        <a href="../profil/update_profil.php">✏️ Edit Profil</a>
-
-        <a href="../profil/ganti_password.php">🔒 Ganti Password</a>
-
-        <a href="../auth/logout.php">🚪 Logout</a>
-
+        <a href="../profil/index.php"><span class="menu-icon">👤</span>Profil</a>
+        <a href="../profil/update_profil.php"><span class="menu-icon">✏️</span>Edit Profil</a>
+        <a href="../profil/upload_foto.php"><span class="menu-icon">🖼️</span>Ganti PP</a>
+        <a href="../profil/ganti_password.php"><span class="menu-icon">🔒</span>Ganti Password</a>
+        <a class="menu-logout" href="../auth/logout.php"><span class="menu-icon">🚪</span>Logout</a>
     </div>
 
 </div>
@@ -252,3 +407,7 @@ if (mysqli_num_rows($query) > 0) {
 
 </body>
 </html>
+
+
+
+
