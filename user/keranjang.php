@@ -34,11 +34,33 @@ $total = 0;
 </head>
 <body>
 
+
+<header class="tk-header">
+
+    <a href="dashboard.php" class="tk-brand">
+        <span class="tk-brand-icon">🛍️</span>
+
+        <span class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
+        </span>
+    </a>
+
+    <nav class="tk-nav">
+        <a href="dashboard.php">🏠 Beranda</a>
+        <a href="keranjang.php" class="active">🛒 Keranjang</a>
+        <a href="pesanan_saya.php">📋 Pesanan Saya</a>
+        <a href="../auth/logout.php" class="tk-logout">🚪 Logout</a>
+    </nav>
+
+</header>
+
+
 <h1>Keranjang Belanja</h1>
 
 <p>Halo, <?php echo htmlspecialchars($_SESSION['nama']); ?>!</p>
 
-<a href="dashboard.php">Kembali ke Katalog</a>
+
 
 <hr>
 

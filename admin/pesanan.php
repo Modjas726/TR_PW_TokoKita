@@ -56,6 +56,29 @@ $result = mysqli_query($conn, $query);
 </head>
 <body>
 
+
+<header class="tk-header">
+
+    <a href="index.php" class="tk-brand">
+        <span class="tk-brand-icon">🛍️</span>
+
+        <span class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Admin Panel</small>
+        </span>
+    </a>
+
+    <nav class="tk-nav">
+        <a href="index.php">🏠 Dashboard</a>
+        <a href="produk.php">📦 Produk</a>
+        <a href="pesanan.php" class="active">🧾 Pesanan</a>
+        <a href="pengguna.php">👥 Pengguna</a>
+        <a href="../auth/logout.php" class="tk-logout">🚪 Logout</a>
+    </nav>
+
+</header>
+
+
     <h1>Kelola Pesanan TokoKita</h1>
 
     <p>Selamat datang, Admin <?php echo htmlspecialchars($_SESSION['nama']); ?>!</p>

@@ -400,3 +400,371 @@ body > .profil-menu {
     box-shadow: none;
     margin: 0 0 22px;
 }
+
+
+/* ===== Branding dan menu dashboard user ===== */
+
+.user-dashboard .user-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 18px;
+    margin: -28px -22px 28px;
+    background: linear-gradient(
+        135deg,
+        #1d4ed8,
+        #2563eb 58%,
+        #0f766e
+    );
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 10px 26px rgba(37, 99, 235, .18);
+}
+
+/* Logo button */
+
+.logo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px 8px 8px;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    background: rgba(255,255,255,.13);
+    text-decoration: none;
+    transition: .2s;
+}
+
+.logo-button:hover {
+    color: #fff;
+    background: rgba(255,255,255,.24);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(15,23,42,.16);
+    text-decoration: none;
+}
+
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    color: #1d4ed8;
+    background: #fff;
+    font-size: 23px;
+    box-shadow: 0 4px 12px rgba(15,23,42,.12);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: .2px;
+}
+
+.logo-text > span {
+    color: #d1fae5;
+}
+
+.logo-text small {
+    margin-top: 4px;
+    color: rgba(255,255,255,.82);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Tombol foto profil */
+
+.user-dashboard .profil-menu {
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.user-dashboard .profil-tombol {
+    width: 52px;
+    height: 52px;
+    padding: 3px;
+    border: 3px solid rgba(255,255,255,.88);
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(15,23,42,.2);
+}
+
+.user-dashboard .profil-tombol:hover {
+    background: #fff;
+    border-color: #d1fae5;
+    transform: translateY(-2px) scale(1.03);
+}
+
+.user-dashboard .profil-foto {
+    width: 40px;
+    height: 40px;
+    border: 0;
+}
+
+.user-dashboard .profil-foto-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.user-dashboard .profil-dropdown {
+    z-index: 1200;
+}
+
+/* Menu profil */
+
+.user-dashboard .profil-dropdown a {
+    border: 1px solid transparent;
+}
+
+.user-dashboard .profil-dropdown a:hover {
+    border-color: #dbeafe;
+}
+
+/* Logout merah */
+
+.user-dashboard .profil-dropdown a.menu-logout {
+    color: #dc2626;
+    background: #fff7f7;
+}
+
+.user-dashboard .profil-dropdown a.menu-logout:hover {
+    color: #991b1b;
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+/* Menu halaman profil */
+
+.profil-page .profil-nav a {
+    border: 1px solid transparent;
+}
+
+.profil-page .profil-nav a.active {
+    border-color: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(37,99,235,.16);
+}
+
+.profil-page .profil-nav a:not(.active) {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.profil-page .profil-nav a:not(.active):hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+/* Tombol form profil */
+
+.profil-page .profil-form button,
+.profil-page .profil-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+}
+
+.profil-page .profil-message:empty {
+    display: none;
+}
+
+/* Tampilan mobile */
+
+@media (max-width: 600px) {
+
+    .user-dashboard .user-topbar {
+        margin: -18px -14px 22px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .logo-button {
+        gap: 8px;
+        padding: 6px 9px 6px 6px;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        font-size: 20px;
+    }
+
+    .logo-text {
+        font-size: 17px;
+    }
+
+    .logo-text small {
+        display: none;
+    }
+
+    .user-dashboard .profil-tombol {
+        width: 46px;
+        height: 46px;
+    }
+
+    .user-dashboard .profil-foto {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+/* ===== Logo Button TokoKita ===== */
+
+.tk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #0f766e);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, .18);
+}
+
+.tk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px 8px 8px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    transition: .2s ease;
+}
+
+.tk-brand:hover {
+    color: #fff;
+    background: rgba(255,255,255,.25);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.tk-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    color: #2563eb;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.tk-brand-name {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.tk-brand-name span {
+    color: #d1fae5;
+}
+
+.tk-brand-name small {
+    margin-top: 4px;
+    color: rgba(255,255,255,.85);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Navigasi button */
+
+.tk-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tk-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    color: #fff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.tk-nav a:hover,
+.tk-nav a.active {
+    color: #1d4ed8;
+    background: #fff;
+    border-color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+/* Logout merah */
+
+.tk-nav a.tk-logout {
+    color: #fff;
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.tk-nav a.tk-logout:hover {
+    color: #991b1b;
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .tk-header {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .tk-brand-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .tk-brand-name {
+        font-size: 17px;
+    }
+
+    .tk-brand-name small {
+        display: none;
+    }
+
+    .tk-nav {
+        width: 100%;
+    }
+
+    .tk-nav a {
+        flex: 1 1 auto;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}

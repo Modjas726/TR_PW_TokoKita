@@ -42,10 +42,31 @@ $keyword = trim($_GET['keyword'] ?? '');
 </head>
 <body>
 
+
+<header class="tk-header">
+
+    <a href="index.php" class="tk-brand">
+        <span class="tk-brand-icon">🛍️</span>
+
+        <span class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Admin Panel</small>
+        </span>
+    </a>
+
+    <nav class="tk-nav">
+        <a href="index.php">🏠 Dashboard</a>
+        <a href="produk.php" class="active">📦 Produk</a>
+        <a href="pesanan.php">🧾 Pesanan</a>
+        <a href="pengguna.php">👥 Pengguna</a>
+        <a href="../auth/logout.php" class="tk-logout">🚪 Logout</a>
+    </nav>
+
+</header>
+
+
 <h1>Kelola Produk TokoKita</h1>
 
-<a href="index.php">Dashboard</a> |
-<a href="../auth/logout.php">Logout</a>
 
 <br><br>
 
