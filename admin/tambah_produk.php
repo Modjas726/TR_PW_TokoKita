@@ -37,7 +37,7 @@ if (isset($_POST['simpan'])) {
 
             if (!move_uploaded_file(
                 $_FILES['gambar']['tmp_name'],
-                "../uploads/" . $gambar
+                "../uploads/produk/" . $gambar
             )) {
                 $pesan = "Upload gambar gagal!";
             }
@@ -62,8 +62,8 @@ if (isset($_POST['simpan'])) {
             exit;
         } else {
             $pesan = "Gagal menambahkan produk!";
-            if ($gambar != "" && file_exists("../uploads/" . $gambar)) {
-                unlink("../uploads/" . $gambar);
+            if ($gambar != "" && file_exists("../uploads/produk/" . $gambar)) {
+                unlink("../uploads/produk/" . $gambar);
             }
         }
     }
