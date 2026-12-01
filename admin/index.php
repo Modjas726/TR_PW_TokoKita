@@ -44,9 +44,9 @@ $query_pesanan = mysqli_query($conn, "
         </span></a>
     <nav class="tk-nav">
         <a href="index.php" class="active">🏠 Dashboard</a>
-        <a href="produk.php">📦 Kelola Produk</a>
-        <a href="pesanan.php">🧾 Kelola Pesanan</a>
-        <a href="pengguna.php">👥 Kelola Pengguna</a>
+        <a href="produk.php">📦 Produk</a>
+        <a href="pesanan.php">🧾 Pesanan</a>
+        <a href="pengguna.php">👥 Pengguna</a>
         <a href="../auth/logout.php" class="tk-logout">🚪 Logout</a>
 
     </nav>
