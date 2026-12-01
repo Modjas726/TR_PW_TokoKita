@@ -8,14 +8,28 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-//mengambil produk dan kategori produk
-$query = "SELECT products.*, categories.nama_kategori
-          FROM products
-          LEFT JOIN categories
-          ON products.category_id = categories.id
-          ORDER BY products.id DESC";
+//search keyword
+$keyword = trim($_GET['keyword'] ?? '');
+    $query = "SELECT products.*, categories.nama_kategori
+            FROM products
+            LEFT JOIN categories
+            ON products.category_id = categories.id";
 
-$result = mysqli_query($conn, $query);
+    if ($keyword !== "") {
+        $query .= " WHERE products.nama_produk LIKE ? OR products.id = ?";
+    }
+
+    $query .= " ORDER BY products.id DESC";
+    $stmt = mysqli_prepare($conn, $query);
+
+    if ($keyword !== "") {
+        $id = ctype_digit($keyword) ? (int)$keyword : 0;
+        $pola = "%" . $keyword . "%";
+
+        mysqli_stmt_bind_param($stmt, "si", $pola, $id);
+    }
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 ?>
 
 <!DOCTYPE html>
@@ -35,9 +49,16 @@ $result = mysqli_query($conn, $query);
 
 <br><br>
 
-<a href="tambah_produk.php">+ Tambah Produk</a>
+<a href="tambah_produk.php">+ Tambah Produk</a><br><br>
+<form method="GET" action="produk.php">
 
-<br><br>
+    <input type="text" name="keyword" placeholder="Cari nama atau ID produk..."
+        value="<?php echo htmlspecialchars($keyword); ?>"
+    >
+    <button type="submit">Cari</button>
+    <a href="produk.php">Reset</a>
+
+</form><br>
 
 <table border="1" cellpadding="10" cellspacing="0">
     <tr>
@@ -53,6 +74,8 @@ $result = mysqli_query($conn, $query);
     <?php
     $no = 1;
 
+    if (mysqli_num_rows($result) > 0) {
+
     while ($produk = mysqli_fetch_assoc($result)) {
     ?>
 
@@ -61,7 +84,7 @@ $result = mysqli_query($conn, $query);
 
         <td>
             <?php if (!empty($produk['gambar'])) { ?>
-                <img src="../uploads/<?php echo htmlspecialchars($produk['gambar']); ?>"
+                <img src="../uploads/produk/<?php echo htmlspecialchars($produk['gambar']); ?>"
                      width="70">
             <?php } else { ?>
                 Tidak ada gambar
@@ -87,7 +110,15 @@ $result = mysqli_query($conn, $query);
         </td>
     </tr>
 
-    <?php } ?>
+    <?php
+    }
+
+    } else {
+        echo "<tr>
+                <td colspan='7'>Produk tidak ditemukan.</td>
+            </tr>";
+}
+?>
 
 </table>
 
