@@ -190,7 +190,7 @@ $query = mysqli_stmt_get_result($stmt_produk);
 
 <h2>Katalog Produk</h2>
 
-<form method="GET" action="dashboard.php">
+<form method="GET" action="dashboard.php" class="search-form">
 
     <input
         type="text"
@@ -207,88 +207,105 @@ $query = mysqli_stmt_get_result($stmt_produk);
 
 <br>
 
+
 <?php
 if (mysqli_num_rows($query) > 0) {
-
-    while ($produk = mysqli_fetch_assoc($query)) {
 ?>
 
-    <div>
+    <div class="produk-grid">
 
-        <?php if (!empty($produk['gambar'])) { ?>
+        <?php while ($produk = mysqli_fetch_assoc($query)) { ?>
 
-            <img
-                src="../uploads/<?php echo htmlspecialchars($produk['gambar']); ?>"
-                alt="Gambar produk"
-                width="150"
-            >
+            <div class="produk-card">
+
+                <?php if (!empty($produk['gambar'])) { ?>
+
+                    <img
+                        src="../uploads/produk/<?php echo htmlspecialchars(basename($produk['gambar'])); ?>"
+                        alt="<?php echo htmlspecialchars($produk['nama_produk']); ?>"
+                        class="produk-gambar"
+                    >
+
+                <?php } else { ?>
+
+                    <div class="produk-gambar-kosong">
+                        Gambar tidak tersedia
+                    </div>
+
+                <?php } ?>
+
+                <h3>
+                    <?php echo htmlspecialchars($produk['nama_produk']); ?>
+                </h3>
+
+                <p class="produk-harga">
+                    Rp<?php echo number_format($produk['harga'], 0, ',', '.'); ?>
+                </p>
+
+                <p class="produk-stok">
+                    Stok: <?php echo (int)$produk['stok']; ?>
+                </p>
+
+                <a
+                    href="detail_produk.php?id=<?php echo (int)$produk['id']; ?>"
+                    class="produk-detail"
+                >
+                    Lihat Detail
+                </a>
+
+                <form
+                    action="tambah_keranjang.php"
+                    method="POST"
+                    class="form-keranjang"
+                >
+
+                    <input
+                        type="hidden"
+                        name="product_id"
+                        value="<?php echo (int)$produk['id']; ?>"
+                    >
+
+                    <label>Jumlah:</label>
+
+                    <input
+                        type="number"
+                        name="jumlah"
+                        value="1"
+                        min="1"
+                        max="<?php echo (int)$produk['stok']; ?>"
+                        required
+                        <?php echo ((int)$produk['stok'] < 1) ? 'disabled' : ''; ?>
+                    >
+
+                    <button
+                        type="submit"
+                        <?php echo ((int)$produk['stok'] < 1) ? 'disabled' : ''; ?>
+                    >
+                        <?php echo ((int)$produk['stok'] < 1) ? 'Stok Habis' : 'Tambah ke Keranjang'; ?>
+                    </button>
+
+                </form>
+
+            </div>
 
         <?php } ?>
 
-        <h3>
-            <?php echo htmlspecialchars($produk['nama_produk']); ?>
-        </h3>
-
-        <p>
-            Harga:
-            Rp<?php echo number_format($produk['harga'], 0, ',', '.'); ?>
-        </p>
-
-        <p>
-            Stok: <?php echo $produk['stok']; ?>
-        </p>
-
-        <a href="detail_produk.php?id=<?php echo $produk['id']; ?>">
-            Lihat Detail
-        </a>
-
-        <form action="tambah_keranjang.php" method="POST">
-
-            <input
-                type="hidden"
-                name="product_id"
-                value="<?php echo $produk['id']; ?>"
-            >
-
-            <label>Jumlah:</label>
-
-            <input
-                type="number"
-                name="jumlah"
-                value="1"
-                min="1"
-                max="<?php echo $produk['stok']; ?>"
-                required
-            >
-
-            <button type="submit">
-                Tambah ke Keranjang
-            </button>
-
-        </form>
-
     </div>
 
-    <hr>
-
 <?php
-    }
-
 } else {
 
     if ($keyword !== "") {
-
         echo "<p>Produk dengan nama \"" .
              htmlspecialchars($keyword) .
              "\" tidak ditemukan.</p>";
-
     } else {
-
         echo "<p>Belum ada produk tersedia.</p>";
-
     }
+
 }
 ?>
+
 
 </body>
 </html>

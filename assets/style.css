@@ -14,9 +14,10 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-    margin: 0 auto;
-    padding: 28px 22px;
-    max-width: 1180px;
+    margin: 0;
+    padding: 28px clamp(16px, 3vw, 48px);
+    width: 100%;
+    max-width: none;
     background: var(--bg);
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
@@ -750,4 +751,232 @@ body > .profil-menu {
         padding: 9px 10px;
         font-size: 12px;
     }
+}
+
+/* =====================================
+   DASHBOARD USER - FULL WIDTH
+===================================== */
+
+body.user-dashboard {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px clamp(16px, 3vw, 48px);
+}
+
+/* Header dashboard */
+.user-dashboard .user-topbar {
+    width: 100%;
+    margin: -28px calc(clamp(16px, 3vw, 48px) * -1) 30px;
+    padding: 18px clamp(16px, 3vw, 48px);
+    border-radius: 0 0 18px 18px;
+}
+
+/* =====================================
+   FORM PENCARIAN PRODUK
+===================================== */
+
+.user-dashboard .search-produk {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    margin: 18px 0 28px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.user-dashboard .search-produk input {
+    flex: 1;
+    min-width: 220px;
+    margin: 0;
+}
+
+.user-dashboard .search-produk button {
+    margin: 0;
+}
+
+.user-dashboard .search-produk a {
+    padding: 9px 14px;
+}
+
+/* =====================================
+   KATALOG PRODUK - GRID
+===================================== */
+
+.user-dashboard .produk-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* Kartu produk */
+.user-dashboard .produk-card {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    margin: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.user-dashboard .produk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .12);
+}
+
+/* Gambar produk */
+.user-dashboard .produk-card .produk-gambar {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f1f5f9;
+    margin: 0 0 12px;
+}
+
+.user-dashboard .produk-card .produk-gambar-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+    color: var(--muted);
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+/* Nama dan harga */
+.user-dashboard .produk-card h3 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 16px;
+    line-height: 1.4;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+}
+
+.user-dashboard .produk-card .produk-harga {
+    margin: 0 0 5px;
+    color: #dc2626;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.user-dashboard .produk-card .produk-stok {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Tombol detail */
+.user-dashboard .produk-card .produk-detail {
+    display: block;
+    padding: 9px 10px;
+    margin-top: auto;
+    color: var(--primary);
+    background: #eff6ff;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.user-dashboard .produk-card .produk-detail:hover {
+    color: #fff;
+    background: var(--primary);
+    text-decoration: none;
+}
+
+/* Form tambah keranjang */
+.user-dashboard .produk-card .form-keranjang {
+    margin: 10px 0 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.user-dashboard .produk-card .form-keranjang label {
+    display: block;
+    margin: 0 0 5px;
+    font-size: 13px;
+}
+
+.user-dashboard .produk-card .form-keranjang input {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0 0 8px;
+}
+
+.user-dashboard .produk-card .form-keranjang button {
+    width: 100%;
+    margin: 0;
+    padding: 9px 8px;
+    font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+    .user-dashboard .produk-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .user-dashboard .produk-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 560px) {
+    body.user-dashboard {
+        padding: 18px 14px;
+    }
+
+    .user-dashboard .user-topbar {
+        margin: -18px -14px 22px;
+        padding: 12px;
+    }
+
+    .user-dashboard .produk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .user-dashboard .produk-card {
+        padding: 9px;
+    }
+
+    .user-dashboard .produk-card h3 {
+        font-size: 14px;
+    }
+
+    .user-dashboard .produk-card .produk-harga {
+        font-size: 16px;
+    }
+}
+
+.user-dashboard .produk-grid {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    margin: 24px 0;
 }

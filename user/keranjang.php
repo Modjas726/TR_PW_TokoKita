@@ -7,10 +7,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'user') {
     header("Location: ../auth/login.php");
     exit;
 }
-
+ 
 $user_id = $_SESSION['id'];
-
-// Mengambil keranjang User
 $query = mysqli_prepare($conn, "
     SELECT cart.id
     FROM cart
@@ -31,6 +29,7 @@ $total = 0;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keranjang Belanja - TokoKita</title>
     <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/script.js" defer></script>
 </head>
 <body>
 
@@ -110,7 +109,7 @@ if ($cart) {
 
         <td>
             <form action="hapus_keranjang.php" method="POST"
-                  onsubmit="return confirm('Hapus produk ini?')">
+                     class="form-hapus-keranjang">
                 <input type="hidden" name="id"
                        value="<?php echo $item['id']; ?>">
                 <button type="submit">Hapus</button>
