@@ -980,3 +980,171 @@ body.user-dashboard {
     box-shadow: none;
     margin: 24px 0;
 }
+
+
+
+/* ===== STATISTIK ADMIN MODEL TABEL ===== */
+
+.statistik-admin {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    margin: 28px 0;
+    padding: 20px 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .07);
+}
+
+.statistik-card {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-right: 1px solid #e2e8f0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.statistik-card:last-child {
+    border-right: none;
+}
+
+.statistik-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.statistik-icon.biru {
+    background: #dbeafe;
+}
+
+.statistik-icon.hijau {
+    background: #d1fae5;
+}
+
+.statistik-icon.orange {
+    background: #fef3c7;
+}
+
+.statistik-icon.ungu {
+    background: #ede9fe;
+}
+
+.statistik-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.statistik-card h2 {
+    margin: 5px 0;
+    color: #172554;
+    font-size: 24px;
+}
+
+.statistik-card small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .statistik-admin {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .statistik-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .statistik-card:nth-child(-n+2) {
+        border-bottom: 1px solid #e2e8f0;
+    }
+}
+
+@media (max-width: 500px) {
+    .statistik-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .statistik-card {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .statistik-card:last-child {
+        border-bottom: none;
+    }
+}
+
+
+/* ===== TABEL STATISTIK ADMIN ===== */
+
+.statistik-wrapper {
+    width: 100%;
+    margin: 25px 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .07);
+}
+
+.statistik-wrapper h2 {
+    margin-bottom: 18px;
+}
+
+.statistik-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 0;
+    background: white;
+}
+
+.statistik-table th {
+    padding: 18px 10px;
+    text-align: center;
+    color: #1e3a8a;
+    background: #eaf1ff;
+    border: 1px solid #e2e8f0;
+    font-size: 15px;
+}
+
+.statistik-table td {
+    padding: 22px 10px;
+    text-align: center;
+    color: #172554;
+    border: 1px solid #e2e8f0;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.statistik-table td small {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+@media (max-width: 650px) {
+    .statistik-wrapper {
+        overflow-x: auto;
+    }
+
+    .statistik-table {
+        min-width: 600px;
+    }
+}

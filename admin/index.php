@@ -9,10 +9,34 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-// Menghitung jumlah data
-$produk = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM products"));
-$pengguna = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM users WHERE role='user'"));
-$pesanan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM orders"));
+
+// Menghitung jumlah produk
+$produk = mysqli_fetch_assoc(mysqli_query(
+    $conn,
+    "SELECT COUNT(*) AS total FROM products"
+));
+
+// Menghitung jumlah pengguna
+$pengguna = mysqli_fetch_assoc(mysqli_query(
+    $conn,
+    "SELECT COUNT(*) AS total FROM users WHERE role='user'"
+));
+
+// Menghitung jumlah penjualan (pesanan tidak dibatalkan)
+$penjualan = mysqli_fetch_assoc(mysqli_query(
+    $conn,
+    "SELECT COUNT(*) AS total
+     FROM orders
+     WHERE status != 'Dibatalkan'"
+));
+
+// Menghitung total pendapatan (pesanan tidak dibatalkan)
+$pendapatan = mysqli_fetch_assoc(mysqli_query(
+    $conn,
+    "SELECT COALESCE(SUM(total_harga), 0) AS total
+     FROM orders
+     WHERE status != 'Dibatalkan'"
+));
 
 // Mengambil 5 pesanan terbaru
 $query_pesanan = mysqli_query($conn, "
@@ -52,66 +76,119 @@ $query_pesanan = mysqli_query($conn, "
     </nav>
 </header>
 
+
 <div class="container">
 
+    <!-- BAGIAN WELCOME -->
     <div class="welcome">
         <h1>Dashboard Admin</h1>
-        <p>Selamat datang, <?php echo htmlspecialchars($_SESSION['nama']); ?>!</p>
+
+        <p>
+            Selamat datang,
+            <?php echo htmlspecialchars($_SESSION['nama']); ?>!
+        </p>
+
         <p>Anda login sebagai Administrator TokoKita.</p>
     </div>
 
-    
+    <!-- STATISTIK ADMIN -->
+
+<div class="statistik-wrapper">
+
+    <h2>Ringkasan Statistik</h2>
+
+    <table class="statistik-table">
+        <thead>
+            <tr>
+                <th>👥 Total Pengguna</th>
+                <th>🛍️ Total Penjualan</th>
+                <th>💰 Total Pendapatan</th>
+                <th>📦 Total Produk</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>
+                    <?php echo number_format($pengguna['total']); ?>
+                    <small>Pengguna terdaftar</small>
+                </td>
+
+                <td>
+                    <?php echo number_format($penjualan['total']); ?>
+                    <small>Pesanan tidak dibatalkan</small>
+                </td>
+
+                <td>
+                    Rp<?php echo number_format($pendapatan['total'], 0, ',', '.'); ?>
+                    <small>Akumulasi pendapatan</small>
+                </td>
+
+                <td>
+                    <?php echo number_format($produk['total']); ?>
+                    <small>Produk dalam katalog</small>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
 
-
-    </div>
-
-    <h2 style="margin-bottom: 15px;">Menu Admin</h2>
-
-    <div class="menu">
-        <a href="produk.php">Kelola Produk</a>
-        <a href="pesanan.php">Kelola Pesanan</a>
-        <a href="pengguna.php">Data Pengguna</a>
-    </div>
-
+    <!-- TABEL PESANAN TERBARU -->
     <div class="tabel">
+
         <h2>Pesanan Terbaru</h2>
 
         <table>
-            <tr>
-                <th>No.</th>
-                <th>Nama Pengguna</th>
-                <th>Total Harga</th>
-                <th>Status</th>
-                <th>Tanggal</th>
-            </tr>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Pengguna</th>
+                    <th>Total Harga</th>
+                    <th>Status</th>
+                    <th>Tanggal</th>
+                </tr>
+            </thead>
 
-            <?php
-            $no = 1;
+            <tbody>
+                <?php
+                $no = 1;
 
-            if (mysqli_num_rows($query_pesanan) > 0) {
-                while ($row = mysqli_fetch_assoc($query_pesanan)) {
-            ?>
+                if (mysqli_num_rows($query_pesanan) > 0) {
+                    while ($row = mysqli_fetch_assoc($query_pesanan)) {
+                ?>
 
-            <tr>
-                <td><?php echo $no++; ?></td>
-                <td><?php echo htmlspecialchars($row['nama'] ?? 'Pengguna tidak ditemukan'); ?></td>
-                <td>Rp<?php echo number_format($row['total_harga'], 0, ',', '.'); ?></td>
-                <td><?php echo htmlspecialchars($row['status']); ?></td>
-                <td><?php echo htmlspecialchars($row['created_at']); ?></td>
-            </tr>
+                <tr>
+                    <td><?php echo $no++; ?></td>
 
-            <?php
+                    <td>
+                        <?php echo htmlspecialchars($row['nama'] ?? 'Pengguna tidak ditemukan'); ?>
+                    </td>
+
+                    <td>
+                        Rp<?php echo number_format($row['total_harga'], 0, ',', '.'); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($row['status']); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($row['created_at']); ?>
+                    </td>
+                </tr>
+
+                <?php
+                    }
+                } else {
+                    echo "<tr><td colspan='5'>Belum ada pesanan.</td></tr>";
                 }
-            } else {
-                echo "<tr><td colspan='5'>Belum ada pesanan.</td></tr>";
-            }
-            ?>
-
+                ?>
+            </tbody>
         </table>
-    </div>
 
+    </div>
 </div>
 
 </body>
 </html>
+
