@@ -79,12 +79,6 @@ $result = mysqli_query($conn, $query);
         Selamat datang, Admin
         <?php echo htmlspecialchars($_SESSION['nama']); ?>!
     </p>
-
-    <a href="index.php">Dashboard Admin</a> |
-    <a href="produk.php">Kelola Produk</a> |
-    <a href="pesanan.php">Kelola Pesanan</a> |
-    <a href="../auth/logout.php">Logout</a>
-
     <hr>
 
     <h2>Daftar Pengguna</h2>

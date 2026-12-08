@@ -82,11 +82,6 @@ $result = mysqli_query($conn, $query);
     <h1>Kelola Pesanan TokoKita</h1>
 
     <p>Selamat datang, Admin <?php echo htmlspecialchars($_SESSION['nama']); ?>!</p>
-
-    <a href="index.php">Dashboard Admin</a> |
-    <a href="produk.php">Kelola Produk</a> |
-    <a href="../auth/logout.php">Logout</a>
-
     <hr>
 
     <h2>Daftar Semua Pesanan</h2>
