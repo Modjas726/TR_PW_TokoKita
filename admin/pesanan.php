@@ -38,10 +38,20 @@ if (isset($_POST['ubah_status'])) {
 }
 
 // Ambil semua pesanan
-$query = "SELECT orders.*, users.nama
-          FROM orders
-          JOIN users ON orders.user_id = users.id
-          ORDER BY orders.created_at DESC";
+$query = "
+    SELECT
+        orders.*,
+        users.nama,
+        GROUP_CONCAT(
+            CONCAT(order_items.nama_produk, ' (', order_items.jumlah, 'x)')
+            SEPARATOR ', '
+        ) AS nama_pesanan
+    FROM orders
+    JOIN users ON orders.user_id = users.id
+    LEFT JOIN order_items ON orders.id = order_items.order_id
+    GROUP BY orders.id
+    ORDER BY orders.created_at DESC
+";
 
 $result = mysqli_query($conn, $query);
 ?>
@@ -88,82 +98,103 @@ $result = mysqli_query($conn, $query);
 
     <?php if (mysqli_num_rows($result) > 0) { ?>
 
-        <table border="1" cellpadding="8">
-            <tr>
-                <th>ID Pesanan</th>
-                <th>Nama Pengguna</th>
-                <th>Tanggal</th>
-                <th>Total Harga</th>
-                <th>Metode Pembayaran</th>
-                <th>Status</th>
-                <th>Aksi</th>
-            </tr>
+        
+<table border="1" cellpadding="8">
 
-            <?php while ($pesanan = mysqli_fetch_assoc($result)) { ?>
+    <tr>
+        <th>ID Pesanan</th>
+        <th>Nama Pengguna</th>
+        <th>Nama Pesanan</th>
+        <th>Tanggal</th>
+        <th>Total Harga</th>
+        <th>Metode Pembayaran</th>
+        <th>Aksi</th>
+    </tr>
 
-                <tr>
-                    <td><?php echo $pesanan['id']; ?></td>
+    <?php while ($pesanan = mysqli_fetch_assoc($result)) { ?>
 
-                    <td><?php echo htmlspecialchars($pesanan['nama']); ?></td>
+        <tr>
 
-                    <td><?php echo htmlspecialchars($pesanan['created_at']); ?></td>
+            <td>
+                #<?php echo (int)$pesanan['id']; ?>
+            </td>
 
-                    <td>
-                        Rp<?php echo number_format($pesanan['total_harga'], 0, ',', '.'); ?>
-                    </td>
+            <td>
+                <?php echo htmlspecialchars($pesanan['nama']); ?>
+            </td>
 
-                    <td>
-                        <?php echo htmlspecialchars($pesanan['metode_pembayaran']); ?>
-                    </td>
+            <td>
+                <?php echo htmlspecialchars(
+                    $pesanan['nama_pesanan'] ?? '-'
+                ); ?>
+            </td>
 
-                    <td>
-                        <?php echo htmlspecialchars($pesanan['status']); ?>
-                    </td>
+            <td>
+                <?php echo htmlspecialchars($pesanan['created_at']); ?>
+            </td>
 
-                    <td>
-                        <form method="POST">
+            <td>
+                Rp<?php echo number_format(
+                    $pesanan['total_harga'],
+                    0,
+                    ',',
+                    '.'
+                ); ?>
+            </td>
 
-                            <input type="hidden" name="order_id"
-                                   value="<?php echo $pesanan['id']; ?>">
+            <td>
+                <?php echo htmlspecialchars(
+                    $pesanan['metode_pembayaran']
+                ); ?>
+            </td>
 
-                            <select name="status">
-                                <option value="Menunggu"
-                                    <?php if ($pesanan['status'] == 'Menunggu') echo 'selected'; ?>>
-                                    Menunggu
-                                </option>
+            <td>
+                <form method="POST">
 
-                                <option value="Diproses"
-                                    <?php if ($pesanan['status'] == 'Diproses') echo 'selected'; ?>>
-                                    Diproses
-                                </option>
+                    <input
+                        type="hidden"
+                        name="order_id"
+                        value="<?php echo (int)$pesanan['id']; ?>"
+                    >
 
-                                <option value="Dikirim"
-                                    <?php if ($pesanan['status'] == 'Dikirim') echo 'selected'; ?>>
-                                    Dikirim
-                                </option>
+                    <select name="status">
 
-                                <option value="Selesai"
-                                    <?php if ($pesanan['status'] == 'Selesai') echo 'selected'; ?>>
-                                    Selesai
-                                </option>
+                        <?php
+                        $daftar_status = [
+                            'Menunggu',
+                            'Diproses',
+                            'Dikirim',
+                            'Selesai',
+                            'Dibatalkan'
+                        ];
 
-                                <option value="Dibatalkan"
-                                    <?php if ($pesanan['status'] == 'Dibatalkan') echo 'selected'; ?>>
-                                    Dibatalkan
-                                </option>
-                            </select>
+                        foreach ($daftar_status as $s) {
+                        ?>
 
-                            <button type="submit" name="ubah_status">
-                                Simpan
-                            </button>
+                            <option
+                                value="<?php echo $s; ?>"
+                                <?php echo ($pesanan['status'] === $s) ? 'selected' : ''; ?>
+                            >
+                                <?php echo $s; ?>
+                            </option>
 
-                        </form>
-                    </td>
-                </tr>
+                        <?php } ?>
 
-            <?php } ?>
+                    </select>
 
-        </table>
+                    <button type="submit" name="ubah_status">
+                        Simpan
+                    </button>
+
+                </form>
+            </td>
+
+        </tr>
+
+    <?php } ?>
+
+</table>
+
 
     <?php } else { ?>
 

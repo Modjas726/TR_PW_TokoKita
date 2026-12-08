@@ -38,7 +38,7 @@ if (!empty($profil['foto'])) {
 // Pencarian produk
 $keyword = trim($_GET['keyword'] ?? '');
 
-$sql = "SELECT * FROM products";
+$sql = "SELECT * FROM products WHERE status_produk = 'Aktif'";
 $params = [];
 
 if ($keyword !== "") {
