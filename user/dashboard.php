@@ -3,55 +3,51 @@
 session_start();
 require_once "../config/database.php";
 
-// Cek login
 if (!isset($_SESSION['id'])) {
     header("Location: ../auth/login.php");
     exit;
 }
 
 $nama = $_SESSION['nama'] ?? 'Pengguna';
-
-// Pencarian produk
 $keyword = trim($_GET['cari'] ?? '');
 
+// Pencarian produk
 if ($keyword !== '') {
     $sql = "SELECT * FROM products
             WHERE nama_produk LIKE ?
             OR deskripsi LIKE ?
             ORDER BY created_at DESC";
 
-    $stmt = mysqli_prepare($conn, $sql);
+    $stmt = $conn->prepare($sql);
     $search = "%" . $keyword . "%";
-
-    mysqli_stmt_bind_param($stmt, "ss", $search, $search);
-    mysqli_stmt_execute($stmt);
-    $products = mysqli_stmt_get_result($stmt);
-
+    $stmt->bind_param("ss", $search, $search);
+    $stmt->execute();
+    $products = $stmt->get_result();
 } else {
-    $sql = "SELECT * FROM products ORDER BY created_at DESC";
-    $products = mysqli_query($conn, $sql);
+    $products = $conn->query(
+        "SELECT * FROM products ORDER BY created_at DESC"
+    );
 }
 
 // Format rupiah
 function rupiah($angka) {
-    return "Rp" . number_format((float)$angka, 0, ',', '.');
+    return "Rp " . number_format((float)$angka, 0, ',', '.');
 }
 
-// Menentukan lokasi gambar
+// Lokasi gambar produk sesuai struktur folder proyek
 function gambarProduk($gambar) {
     $gambar = trim($gambar ?? '');
 
     if ($gambar === '') {
-        return "../assets/no-image.png";
+        return null;
     }
 
-    // Mendukung URL gambar
     if (filter_var($gambar, FILTER_VALIDATE_URL)) {
         return $gambar;
     }
 
-    // Mendukung beberapa lokasi penyimpanan gambar
     $lokasi = [
+        "../uploads/produk/" . $gambar,
         "../uploads/" . $gambar,
         "../uploads/products/" . $gambar,
         "../assets/images/" . $gambar
@@ -63,7 +59,7 @@ function gambarProduk($gambar) {
         }
     }
 
-    return "../assets/no-image.png";
+    return null;
 }
 ?>
 
@@ -75,143 +71,134 @@ function gambarProduk($gambar) {
 
     <title>TokoKita - Belanja Online</title>
 
-    <link rel="stylesheet" href="../assets/style.css?v=2">
+    <link rel="stylesheet" href="../assets/style.css?v=20261209">
 </head>
 
-<body class="shop-page">
+<body>
 
-<header class="shop-header">
-    <div class="shop-navbar">
+<!-- NAVBAR -->
+<header class="tk-header">
 
-        <a href="dashboard.php" class="shop-brand">
-            <span class="brand-icon">T</span>
-            <div>
-                <strong>TokoKita</strong>
-                <small>Belanja mudah, pilihan lengkap</small>
-            </div>
-        </a>
+    <a href="dashboard.php" class="tk-brand">
+        <div class="tk-brand-icon">🛍️</div>
 
-        <nav class="shop-nav">
-            <a href="dashboard.php" class="active">Beranda</a>
-            <a href="keranjang.php">Keranjang</a>
-            <a href="pesanan.php">Pesanan Saya</a>
-            <a href="profil.php">Profil</a>
-            <a href="../auth/logout.php" class="logout-link">Logout</a>
-        </nav>
+        <div class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
+        </div>
+    </a>
 
-    </div>
+    <nav class="tk-nav">
+        <a href="dashboard.php" class="active">Beranda</a>
+        <a href="keranjang.php">Keranjang</a>
+        <a href="pesanan_saya.php">Pesanan Saya</a>
+        <a href="../profil/index.php">Profil</a>
+        <a href="../auth/logout.php" class="tk-logout">Logout</a>
+    </nav>
+
 </header>
 
-<main class="shop-main">
+<main class="container user-dashboard">
 
-    <section class="shop-welcome">
-        <div>
-            <span class="welcome-label">TOKOKITA ONLINE STORE</span>
+    <!-- WELCOME -->
+    <section class="welcome">
 
-            <h1>Halo, <?= htmlspecialchars($nama) ?>!</h1>
+        <span class="section-label">TOKOKITA ONLINE STORE</span>
 
-            <p>
-                Temukan produk favoritmu dengan mudah.
-                Pilihan lengkap untuk kebutuhan sehari-hari.
-            </p>
-        </div>
+        <h1>Halo, <?= htmlspecialchars($nama); ?>!</h1>
 
-        <div class="welcome-decoration">🛍️</div>
+        <p>
+            Selamat datang di TokoKita.
+            Temukan berbagai produk favoritmu dengan mudah.
+        </p>
+
     </section>
 
-    <section class="catalog-section">
+    <!-- KATALOG PRODUK -->
+    <section>
 
-        <div class="catalog-heading">
-            <div>
-                <span class="section-label">KOLEKSI PRODUK</span>
-                <h2>Jelajahi Produk</h2>
-                <p>Temukan produk yang kamu butuhkan.</p>
-            </div>
-        </div>
+        <h2>Jelajahi Produk</h2>
 
-        <form method="GET" class="catalog-search">
+        <p>
+            Temukan produk yang kamu butuhkan dengan harga terbaik.
+        </p>
+
+        <!-- PENCARIAN -->
+        <form method="GET" class="search-form">
 
             <input
                 type="search"
                 name="cari"
                 placeholder="Cari nama produk..."
-                value="<?= htmlspecialchars($keyword) ?>"
+                value="<?= htmlspecialchars($keyword); ?>"
             >
 
             <button type="submit">Cari</button>
 
             <?php if ($keyword !== ''): ?>
-                <a href="dashboard.php" class="reset-search">Reset</a>
+                <a href="dashboard.php">Reset</a>
             <?php endif; ?>
 
         </form>
 
-        <div class="product-grid">
+        <!-- DAFTAR PRODUK -->
+        <div class="produk-grid">
 
-            <?php if ($products && mysqli_num_rows($products) > 0): ?>
+            <?php if ($products && $products->num_rows > 0): ?>
 
-                <?php while ($produk = mysqli_fetch_assoc($products)): ?>
+                <?php while ($produk = $products->fetch_assoc()): ?>
 
-                    <article class="product-card">
+                    <article class="produk-card">
+
+                        <?php
+                        $gambar = gambarProduk($produk['gambar']);
+                        ?>
+
+                        <?php if ($gambar): ?>
+
+                            <img
+                                src="<?= htmlspecialchars($gambar); ?>"
+                                alt="<?= htmlspecialchars($produk['nama_produk']); ?>"
+                                class="produk-gambar"
+                            >
+
+                        <?php else: ?>
+
+                            <div class="produk-gambar-kosong">
+                                Gambar tidak tersedia
+                            </div>
+
+                        <?php endif; ?>
+
+                        <h3>
+                            <?= htmlspecialchars($produk['nama_produk']); ?>
+                        </h3>
+
+                        <p>
+                            <?= htmlspecialchars(
+                                mb_strimwidth(
+                                    $produk['deskripsi'] ?? '',
+                                    0,
+                                    85,
+                                    '...'
+                                )
+                            ); ?>
+                        </p>
+
+                        <div class="produk-harga">
+                            <?= rupiah($produk['harga']); ?>
+                        </div>
+
+                        <div class="produk-stok">
+                            Stok: <?= (int)$produk['stok']; ?>
+                        </div>
 
                         <a
-                            href="detail_produk.php?id=<?= (int)$produk['id'] ?>"
-                            class="product-image-link"
+                            href="detail_produk.php?id=<?= (int)$produk['id']; ?>"
+                            class="produk-detail"
                         >
-
-                            <div class="product-image">
-
-                                <img
-                                    src="<?= htmlspecialchars(gambarProduk($produk['gambar'])) ?>"
-                                    alt="<?= htmlspecialchars($produk['nama_produk']) ?>"
-                                    onerror="this.onerror=null;this.src='../assets/no-image.png';"
-                                >
-
-                            </div>
-
+                            Lihat Detail
                         </a>
-
-                        <div class="product-content">
-
-                            <h3>
-                                <?= htmlspecialchars($produk['nama_produk']) ?>
-                            </h3>
-
-                            <p class="product-description">
-                                <?= htmlspecialchars(
-                                    mb_strimwidth(
-                                        $produk['deskripsi'] ?? '',
-                                        0,
-                                        85,
-                                        '...'
-                                    )
-                                ) ?>
-                            </p>
-
-                            <div class="product-bottom">
-
-                                <div>
-                                    <span class="price-label">Harga</span>
-
-                                    <strong class="product-price">
-                                        <?= rupiah($produk['harga']) ?>
-                                    </strong>
-                                </div>
-
-                                <span class="stock-label">
-                                    Stok: <?= (int)$produk['stok'] ?>
-                                </span>
-
-                            </div>
-
-                            <a
-                                href="detail_produk.php?id=<?= (int)$produk['id'] ?>"
-                                class="btn-detail"
-                            >
-                                Lihat Detail
-                            </a>
-
-                        </div>
 
                     </article>
 
@@ -219,10 +206,11 @@ function gambarProduk($gambar) {
 
             <?php else: ?>
 
-                <div class="empty-products">
-                    <div>📦</div>
+                <div class="card">
                     <h3>Produk belum ditemukan</h3>
-                    <p>Coba gunakan kata kunci pencarian lainnya.</p>
+                    <p>
+                        Coba gunakan kata kunci pencarian lainnya.
+                    </p>
                 </div>
 
             <?php endif; ?>
@@ -233,8 +221,11 @@ function gambarProduk($gambar) {
 
 </main>
 
-<footer class="shop-footer">
-    <p>&copy; <?= date('Y') ?> TokoKita. Belanja mudah, pilihan lengkap.</p>
+<footer style="text-align:center; padding:25px 10px;">
+    <p>
+        &copy; <?= date('Y'); ?> TokoKita.
+        Belanja mudah, pilihan lengkap.
+    </p>
 </footer>
 
 </body>
