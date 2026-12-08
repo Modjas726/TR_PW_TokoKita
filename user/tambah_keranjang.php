@@ -1,172 +1,138 @@
 
 <?php
 session_start();
-include "../config/database.php";
+require_once '../config/database.php';
 
-if (
-    !isset($_SESSION['id'], $_SESSION['role']) ||
-    $_SESSION['role'] !== 'user'
-) {
+// Pastikan user sudah login
+if (!isset($_SESSION['id'])) {
     header("Location: ../auth/login.php");
     exit;
 }
 
 $user_id = (int) $_SESSION['id'];
 
-if (
-    $_SERVER['REQUEST_METHOD'] !== 'POST' ||
-    !isset($_POST['product_id'], $_POST['jumlah'])
-) {
+// Pastikan request menggunakan POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: dashboard.php");
     exit;
 }
 
-$product_id = (int) $_POST['product_id'];
-$jumlah = (int) $_POST['jumlah'];
+$product_id = (int) ($_POST['product_id'] ?? 0);
+$jumlah = (int) ($_POST['jumlah'] ?? 1);
 
 if ($product_id <= 0 || $jumlah <= 0) {
-    echo "Data produk atau jumlah tidak valid.";
+    header("Location: dashboard.php?error=produk");
     exit;
 }
 
-$stmt = mysqli_prepare(
-    $conn,
-    "SELECT id, nama_produk, stok, status_produk
-     FROM products
-     WHERE id = ?"
-);
+// Periksa produk dan stok
+$stmt = $conn->prepare("
+    SELECT id, nama_produk, stok
+    FROM products
+    WHERE id = ?
+");
+$stmt->bind_param("i", $product_id);
+$stmt->execute();
 
-mysqli_stmt_bind_param($stmt, "i", $product_id);
-mysqli_stmt_execute($stmt);
+$product = $stmt->get_result()->fetch_assoc();
 
-$result = mysqli_stmt_get_result($stmt);
-$produk = mysqli_fetch_assoc($result);
-
-if (!$produk) {
-    echo "Produk tidak ditemukan.";
+if (!$product) {
+    header("Location: dashboard.php?error=produk");
     exit;
 }
 
-// Pastikan produk masih aktif
-if ($produk['status_produk'] !== 'Aktif') {
-    echo "Maaf, produk ini sudah tidak tersedia.";
+if ($product['stok'] <= 0) {
+    header("Location: detail_produk.php?id=" . $product_id . "&error=habis");
     exit;
 }
 
-// Pastikan stok mencukupi
-if ($produk['stok'] < $jumlah) {
-    echo "Stok produk tidak mencukupi.";
+if ($jumlah > $product['stok']) {
+    header("Location: detail_produk.php?id=" . $product_id . "&error=stok");
     exit;
 }
 
-$stmt = mysqli_prepare(
-    $conn,
-    "SELECT id FROM cart WHERE user_id = ?"
-);
+// Ambil keranjang milik user
+$stmt = $conn->prepare("
+    SELECT id
+    FROM cart
+    WHERE user_id = ?
+");
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
 
-mysqli_stmt_bind_param($stmt, "i", $user_id);
-mysqli_stmt_execute($stmt);
-
-$result = mysqli_stmt_get_result($stmt);
-$cart = mysqli_fetch_assoc($result);
+$cart = $stmt->get_result()->fetch_assoc();
 
 if ($cart) {
-
     $cart_id = (int) $cart['id'];
-
 } else {
+    // Buat keranjang jika belum tersedia
+    $stmt = $conn->prepare("
+        INSERT INTO cart (user_id)
+        VALUES (?)
+    ");
+    $stmt->bind_param("i", $user_id);
 
-    // Buat keranjang baru jika belum tersedia
-    $stmt = mysqli_prepare(
-        $conn,
-        "INSERT INTO cart (user_id) VALUES (?)"
-    );
-
-    mysqli_stmt_bind_param($stmt, "i", $user_id);
-
-    if (!mysqli_stmt_execute($stmt)) {
-        echo "Gagal membuat keranjang.";
-        exit;
+    if (!$stmt->execute()) {
+        die("Gagal membuat keranjang: " . $conn->error);
     }
 
-    $cart_id = mysqli_insert_id($conn);
+    $cart_id = $conn->insert_id;
 }
 
-$stmt = mysqli_prepare(
-    $conn,
-    "SELECT id, jumlah
-     FROM cart_items
-     WHERE cart_id = ? AND product_id = ?"
-);
+// Periksa apakah produk sudah ada di keranjang
+$stmt = $conn->prepare("
+    SELECT id, jumlah
+    FROM cart_items
+    WHERE cart_id = ? AND product_id = ?
+");
+$stmt->bind_param("ii", $cart_id, $product_id);
+$stmt->execute();
 
-mysqli_stmt_bind_param(
-    $stmt,
-    "ii",
-    $cart_id,
-    $product_id
-);
+$cartItem = $stmt->get_result()->fetch_assoc();
 
-mysqli_stmt_execute($stmt);
+if ($cartItem) {
+    // Tambahkan jumlah jika produk sudah ada
+    $jumlahBaru = (int) $cartItem['jumlah'] + $jumlah;
 
-$result = mysqli_stmt_get_result($stmt);
-$item = mysqli_fetch_assoc($result);
-
-if ($item) {
-
-    // Produk sudah ada di keranjang
-    $jumlah_baru = (int) $item['jumlah'] + $jumlah;
-
-    // Cek total jumlah dengan stok
-    if ($jumlah_baru > $produk['stok']) {
-        echo "Jumlah produk melebihi stok yang tersedia.";
+    if ($jumlahBaru > $product['stok']) {
+        header("Location: detail_produk.php?id=" . $product_id . "&error=stok");
         exit;
     }
 
-    $stmt = mysqli_prepare(
-        $conn,
-        "UPDATE cart_items
-         SET jumlah = ?
-         WHERE id = ? AND cart_id = ?"
-    );
-
-    mysqli_stmt_bind_param(
-        $stmt,
+    $stmt = $conn->prepare("
+        UPDATE cart_items
+        SET jumlah = ?
+        WHERE id = ? AND cart_id = ?
+    ");
+    $stmt->bind_param(
         "iii",
-        $jumlah_baru,
-        $item['id'],
+        $jumlahBaru,
+        $cartItem['id'],
         $cart_id
     );
 
-    if (!mysqli_stmt_execute($stmt)) {
-        echo "Gagal memperbarui jumlah produk.";
-        exit;
+    if (!$stmt->execute()) {
+        die("Gagal memperbarui keranjang: " . $conn->error);
     }
-
 } else {
-
-    // Produk belum ada di keranjang
-    $stmt = mysqli_prepare(
-        $conn,
-        "INSERT INTO cart_items
-         (cart_id, product_id, jumlah)
-         VALUES (?, ?, ?)"
-    );
-
-    mysqli_stmt_bind_param(
-        $stmt,
+    // Masukkan produk baru ke keranjang
+    $stmt = $conn->prepare("
+        INSERT INTO cart_items (cart_id, product_id, jumlah)
+        VALUES (?, ?, ?)
+    ");
+    $stmt->bind_param(
         "iii",
         $cart_id,
         $product_id,
         $jumlah
     );
 
-    if (!mysqli_stmt_execute($stmt)) {
-        echo "Gagal menambahkan produk ke keranjang.";
-        exit;
+    if (!$stmt->execute()) {
+        die("Gagal menambahkan produk: " . $conn->error);
     }
 }
 
-header("Location: keranjang.php");
+// Kembali ke halaman keranjang
+header("Location: keranjang.php?added=1");
 exit;
-
 ?>
