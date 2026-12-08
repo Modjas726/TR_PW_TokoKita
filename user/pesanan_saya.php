@@ -1,18 +1,17 @@
 
 <?php
 session_start();
-
 include "../config/database.php";
 
 // Cek login user
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'user') {
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'user') {
     header("Location: ../auth/login.php");
     exit;
 }
 
 $user_id = $_SESSION['id'];
 
-// Ambil semua pesanan milik user
+// Mengambil seluruh pesanan milik user
 $query = "SELECT * FROM orders
           WHERE user_id = ?
           ORDER BY created_at DESC";
@@ -29,11 +28,13 @@ $result = mysqli_stmt_get_result($stmt);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesanan Saya</title>
+
+    <title>Riwayat Pesanan - TokoKita</title>
+
     <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
 
+<body>
 
 <header class="tk-header">
 
@@ -55,94 +56,116 @@ $result = mysqli_stmt_get_result($stmt);
 
 </header>
 
+<div class="riwayat-container">
 
     <h1>Riwayat Pesanan Saya</h1>
 
-    <p>Halo, <?php echo htmlspecialchars($_SESSION['nama']); ?>!</p>
+    <p>
+        Halo, <?php echo htmlspecialchars($_SESSION['nama']); ?>!
+        Berikut daftar pesanan kamu.
+    </p>
 
-  
-    <hr>
+    <div class="riwayat-card">
 
-    <?php if (mysqli_num_rows($result) > 0) { ?>
+        <h2>Daftar Pesanan</h2>
 
-        <?php while ($pesanan = mysqli_fetch_assoc($result)) { ?>
+        <div class="tabel-scroll">
 
-            <h3>Pesanan #<?php echo $pesanan['id']; ?></h3>
+            <table class="tabel-riwayat">
 
-            <p>
-                Tanggal:
-                <?php echo htmlspecialchars($pesanan['created_at']); ?>
-            </p>
-
-            <p>
-                Status:
-                <?php echo htmlspecialchars($pesanan['status']); ?>
-            </p>
-
-            <p>
-                Alamat Pengiriman:
-                <?php echo htmlspecialchars($pesanan['alamat_pengiriman']); ?>
-            </p>
-
-            <p>
-                Nomor HP:
-                <?php echo htmlspecialchars($pesanan['no_hp']); ?>
-            </p>
-
-            <p>
-                Metode Pembayaran:
-                <?php echo htmlspecialchars($pesanan['metode_pembayaran']); ?>
-            </p>
-
-            <h4>Produk yang Dibeli:</h4>
-
-            <table border="1" cellpadding="8">
-                <tr>
-                    <th>Nama Produk</th>
-                    <th>Harga</th>
-                    <th>Jumlah</th>
-                    <th>Subtotal</th>
-                </tr>
-
-                <?php
-                $order_id = $pesanan['id'];
-
-                $query_item = "SELECT * FROM order_items
-                               WHERE order_id = ?";
-
-                $stmt_item = mysqli_prepare($conn, $query_item);
-                mysqli_stmt_bind_param($stmt_item, "i", $order_id);
-                mysqli_stmt_execute($stmt_item);
-
-                $result_item = mysqli_stmt_get_result($stmt_item);
-
-                while ($item = mysqli_fetch_assoc($result_item)) {
-                ?>
-
+                <thead>
                     <tr>
-                        <td><?php echo htmlspecialchars($item['nama_produk']); ?></td>
-                        <td>Rp<?php echo number_format($item['harga'], 0, ',', '.'); ?></td>
-                        <td><?php echo $item['jumlah']; ?></td>
-                        <td>Rp<?php echo number_format($item['subtotal'], 0, ',', '.'); ?></td>
+                        <th>ID Pesanan</th>
+                        <th>Tanggal</th>
+                        <th>Total Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
+                </thead>
 
-                <?php } ?>
+                <tbody>
+
+                    <?php if (mysqli_num_rows($result) > 0) { ?>
+
+                        <?php while ($pesanan = mysqli_fetch_assoc($result)) { ?>
+
+                            <?php
+                            $status = $pesanan['status'];
+
+                            $class_status = 'status-menunggu';
+
+                            if ($status === 'Diproses') {
+                                $class_status = 'status-diproses';
+                            } elseif ($status === 'Dikirim') {
+                                $class_status = 'status-dikirim';
+                            } elseif ($status === 'Selesai') {
+                                $class_status = 'status-selesai';
+                            } elseif ($status === 'Dibatalkan') {
+                                $class_status = 'status-dibatalkan';
+                            }
+                            ?>
+
+                            <tr>
+
+                                <td>
+                                    #<?php echo (int)$pesanan['id']; ?>
+                                </td>
+
+                                <td>
+                                    <?php
+                                    echo date(
+                                        'd-m-Y H:i',
+                                        strtotime($pesanan['created_at'])
+                                    );
+                                    ?>
+                                </td>
+
+                                <td>
+                                    Rp<?php echo number_format(
+                                        $pesanan['total_harga'],
+                                        0,
+                                        ',',
+                                        '.'
+                                    ); ?>
+                                </td>
+
+                                <td>
+                                    <span class="status-pesanan <?php echo $class_status; ?>">
+                                        <?php echo htmlspecialchars($status); ?>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a
+                                        href="detail_pesanan.php?id=<?php echo (int)$pesanan['id']; ?>"
+                                        class="btn-detail-pesanan">
+                                        Lihat Detail
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        <?php } ?>
+
+                    <?php } else { ?>
+
+                        <tr>
+                            <td colspan="5" class="pesanan-kosong">
+                                Kamu belum memiliki pesanan.
+                            </td>
+                        </tr>
+
+                    <?php } ?>
+
+                </tbody>
 
             </table>
 
-            <h4>
-                Total: Rp<?php echo number_format($pesanan['total_harga'], 0, ',', '.'); ?>
-            </h4>
+        </div>
 
-            <hr>
+    </div>
 
-        <?php } ?>
-
-    <?php } else { ?>
-
-        <p>Belum ada pesanan.</p>
-
-    <?php } ?>
+</div>
 
 </body>
 </html>

@@ -75,93 +75,44 @@ $query = mysqli_stmt_get_result($stmt_produk);
 
 <body class="user-dashboard">
 
-<header class="user-topbar">
 
-    <!-- Logo TokoKita -->
-    <a class="logo-button"
-       href="dashboard.php"
-       aria-label="TokoKita Beranda">
+<header class="tk-header">
 
-        <span class="logo-mark" aria-hidden="true">
-            🛍
-        </span>
+    <!-- LOGO TOKOKITA -->
+    <a href="dashboard.php" class="tk-brand">
 
-        <span class="logo-text">
+        <span class="tk-brand-icon">🛍️</span>
+
+        <span class="tk-brand-name">
             Toko<span>Kita</span>
             <small>Belanja mudah, pilihan lengkap</small>
         </span>
 
     </a>
 
-    <!-- Menu Profil -->
-    <div class="profil-menu">
+    <!-- MENU NAVIGASI -->
+    <nav class="tk-nav">
 
-        <button type="button"
-                class="profil-tombol"
-                aria-label="Buka menu profil"
-                title="Menu Profil">
+        <a href="dashboard.php" class="active">
+            🏠 Beranda
+        </a>
 
-            <?php if ($foto_profil != "") { ?>
+        <a href="keranjang.php">
+            🛒 Keranjang
+        </a>
 
-                <img
-                    src="<?php echo htmlspecialchars($foto_profil); ?>"
-                    class="profil-foto"
-                    alt="Foto Profil">
+        <a href="pesanan_saya.php">
+            📋 Pesanan Saya
+        </a>
 
-            <?php } else { ?>
+        <a href="../auth/logout.php" class="tk-logout">
+            🚪 Logout
+        </a>
 
-                <span class="profil-foto profil-foto-fallback"
-                      aria-label="Foto profil belum tersedia">
-                    👤
-                </span>
-
-            <?php } ?>
-
-        </button>
-
-        <div class="profil-dropdown">
-
-            <p class="profil-identitas">
-                <strong>
-                    <?php echo htmlspecialchars($profil['nama']); ?>
-                </strong>
-
-                <small>
-                    <?php echo htmlspecialchars($profil['email']); ?>
-                </small>
-            </p>
-
-            <a href="../profil/index.php">
-                <span class="menu-icon">👤</span>
-                Profil
-            </a>
-
-            <a href="../profil/update_profil.php">
-                <span class="menu-icon">✏️</span>
-                Edit Profil
-            </a>
-
-            <a href="../profil/upload_foto.php">
-                <span class="menu-icon">🖼️</span>
-                Ganti PP
-            </a>
-
-            <a href="../profil/ganti_password.php">
-                <span class="menu-icon">🔒</span>
-                Ganti Password
-            </a>
-
-            <a class="menu-logout"
-               href="../auth/logout.php">
-                <span class="menu-icon">🚪</span>
-                Logout
-            </a>
-
-        </div>
-
-    </div>
+    </nav>
 
 </header>
+
 
 <h1>Selamat Datang di TokoKita!</h1>
 
@@ -171,23 +122,7 @@ $query = mysqli_stmt_get_result($stmt_produk);
 </h3>
 
 <p>Selamat berbelanja di TokoKita.</p>
-
-<ul>
-    <li>
-        <a href="dashboard.php">Beranda</a>
-    </li>
-
-    <li>
-        <a href="keranjang.php">Keranjang Belanja</a>
-    </li>
-
-    <li>
-        <a href="pesanan_saya.php">Pesanan Saya</a>
-    </li>
-</ul>
-
 <hr>
-
 <h2>Katalog Produk</h2>
 
 <form method="GET" action="dashboard.php" class="search-form">

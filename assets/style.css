@@ -1148,3 +1148,376 @@ body.user-dashboard {
         min-width: 600px;
     }
 }
+
+
+/* =================================
+   RIWAYAT PESANAN USER
+================================= */
+
+.riwayat-container {
+    width: 100%;
+    max-width: none;
+    margin: 30px auto;
+}
+
+.riwayat-container h1 {
+    margin-bottom: 10px;
+}
+
+.riwayat-card {
+    margin-top: 28px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.riwayat-card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.tabel-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabel-riwayat {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.tabel-riwayat th {
+    padding: 16px;
+    background: #eaf1ff;
+    color: #1e3a8a;
+    text-align: left;
+    border-bottom: 1px solid #dbe4f0;
+}
+
+.tabel-riwayat td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabel-riwayat tr:hover td {
+    background: #f8fafc;
+}
+
+.status-pesanan {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-menunggu {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.status-diproses {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.status-dikirim {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.status-selesai {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.status-dibatalkan {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.btn-detail-pesanan {
+    display: inline-block;
+    padding: 8px 13px;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-detail-pesanan:hover {
+    opacity: .85;
+    text-decoration: none;
+}
+
+.pesanan-kosong {
+    text-align: center;
+    padding: 30px !important;
+    color: var(--muted);
+}
+
+
+
+/* =====================================
+   DETAIL PESANAN TOKOKITA
+===================================== */
+
+body.detail-pesanan-page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 28px clamp(16px, 3vw, 48px);
+}
+
+.detail-pesanan-container {
+    width: 100%;
+    margin: 30px auto;
+}
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.detail-heading h1 {
+    margin: 0 0 8px;
+}
+
+.detail-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.btn-kembali-pesanan {
+    display: inline-block;
+    padding: 10px 16px;
+    color: var(--primary);
+    background: #eff6ff;
+    border-radius: 9px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-section {
+    margin-bottom: 24px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.detail-section h2 {
+    margin: 0 0 22px;
+    font-size: 21px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* TIMELINE STATUS */
+
+.timeline-pesanan {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    gap: 10px;
+    margin: 35px 10px 15px;
+}
+
+.timeline-pesanan::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 12%;
+    right: 12%;
+    height: 4px;
+    background: #e2e8f0;
+    z-index: 0;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+}
+
+.timeline-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 3px solid #cbd5e1;
+    border-radius: 50%;
+    color: #fff;
+    background: #fff;
+    font-weight: bold;
+}
+
+.timeline-item.selesai .timeline-icon {
+    background: #0f766e;
+    border-color: #0f766e;
+}
+
+.timeline-item.sekarang .timeline-icon {
+    box-shadow: 0 0 0 5px #ccfbf1;
+}
+
+.timeline-label strong {
+    display: block;
+    font-size: 14px;
+}
+
+.timeline-label small {
+    display: block;
+    margin-top: 5px;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-batal-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    color: #991b1b;
+    background: #fee2e2;
+    border-radius: 10px;
+}
+
+.status-batal-info > span {
+    font-size: 26px;
+}
+
+.status-batal-info p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+/* INFORMASI PESANAN */
+
+.detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.detail-info-box {
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.detail-info-box span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.detail-info-box strong {
+    display: block;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.detail-alamat {
+    grid-column: 1 / -1;
+}
+
+/* TABEL PRODUK */
+
+.tabel-detail-produk {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.tabel-detail-produk th {
+    padding: 15px;
+    color: #1e3a8a;
+    background: #eaf1ff;
+    text-align: left;
+}
+
+.tabel-detail-produk td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.detail-total span {
+    font-weight: 600;
+}
+
+.detail-total strong {
+    color: #dc2626;
+    font-size: 23px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .detail-section {
+        padding: 17px;
+    }
+
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-alamat {
+        grid-column: auto;
+    }
+
+    .timeline-pesanan {
+        margin-left: 0;
+        margin-right: 0;
+        gap: 3px;
+    }
+
+    .timeline-label strong {
+        font-size: 11px;
+    }
+
+    .timeline-label small {
+        font-size: 9px;
+    }
+
+    .detail-total strong {
+        font-size: 18px;
+    }
+}
