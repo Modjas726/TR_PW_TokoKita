@@ -9,27 +9,31 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 }
 
 //search keyword
+// Search keyword
 $keyword = trim($_GET['keyword'] ?? '');
-    $query = "SELECT products.*, categories.nama_kategori
-            FROM products
-            LEFT JOIN categories
-            ON products.category_id = categories.id";
 
-    if ($keyword !== "") {
-        $query .= " WHERE products.nama_produk LIKE ? OR products.id = ?";
-    }
+$query = "SELECT products.*, categories.nama_kategori
+          FROM products
+          LEFT JOIN categories
+          ON products.category_id = categories.id";
 
-    $query .= " ORDER BY products.id DESC";
-    $stmt = mysqli_prepare($conn, $query);
+if ($keyword !== "") {
+    $query .= " WHERE products.nama_produk LIKE ? OR products.id = ?";
+}
 
-    if ($keyword !== "") {
-        $id = ctype_digit($keyword) ? (int)$keyword : 0;
-        $pola = "%" . $keyword . "%";
+$query .= " ORDER BY products.id DESC";
 
-        mysqli_stmt_bind_param($stmt, "si", $pola, $id);
-    }
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+$stmt = mysqli_prepare($conn, $query);
+
+if ($keyword !== "") {
+    $id = ctype_digit($keyword) ? (int)$keyword : 0;
+    $pola = "%" . $keyword . "%";
+
+    mysqli_stmt_bind_param($stmt, "si", $pola, $id);
+}
+
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 ?>
 
 <!DOCTYPE html>
@@ -119,6 +123,8 @@ $keyword = trim($_GET['keyword'] ?? '');
         <td>Rp <?php echo number_format($produk['harga'], 0, ',', '.'); ?></td>
 
         <td><?php echo $produk['stok']; ?></td>
+
+        
 
         <td>
             <a href="edit_produk.php?id=<?php echo $produk['id']; ?>">Edit</a>
