@@ -125,14 +125,14 @@ function gambarProduk($gambar) {
             Temukan produk yang kamu butuhkan dengan harga terbaik.
         </p>
 
-        <!-- PENCARIAN -->
-        <form method="GET" class="search-form" id="searchForm">
+     <!-- PENCARIAN -->
+<form method="GET" class="search-form" id="searchForm">
     <input
         type="text"
-        name="search"
+        name="cari"
         id="searchInput"
         placeholder="Cari nama produk..."
-        value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
+        value="<?= htmlspecialchars($_GET['cari'] ?? '') ?>"
     >
 
     <button type="submit" class="btn-search">Cari</button>
