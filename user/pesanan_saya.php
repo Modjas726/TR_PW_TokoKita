@@ -95,7 +95,6 @@ function statusClass($status) {
 
     <nav class="tk-nav">
         <a href="dashboard.php">Beranda</a>
-        <a href="dashboard.php">Produk</a>
         <a href="keranjang.php">Keranjang</a>
         <a href="pesanan_saya.php">Pesanan Saya</a>
         <a href="../profil/index.php">Profil</a>
