@@ -88,209 +88,37 @@ $foto = !empty($user['foto'])
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Saya - TokoKita</title>
+    <link rel="stylesheet" href="../assets/style.css?v=20261209">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #EAEFEF;
-            color: #333446;
-        }
-
-        .navbar {
-            background: #333446;
-            color: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .nav-links a:hover {
-            color: #B8CFCE;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .heading {
-            margin-bottom: 25px;
-        }
-
-        .heading h1 {
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
-
-        .heading p {
-            color: #7F8CAA;
-        }
-
-        .profile-card {
-            background: white;
-            border-radius: 14px;
-            padding: 30px;
-            box-shadow: 0 4px 15px rgba(51, 52, 70, 0.06);
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #EAEFEF;
-            margin-bottom: 25px;
-        }
-
-        .profile-photo {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #EAEFEF;
-        }
-
-        .profile-header h2 {
-            margin-bottom: 7px;
-        }
-
-        .role {
-            display: inline-block;
-            background: #B8CFCE;
-            color: #333446;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-        }
-
-        .alert {
-            padding: 13px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            background: #d8eee4;
-            color: #246344;
-        }
-
-        .alert.error {
-            background: #f8dddd;
-            color: #a12d2d;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #B8CFCE;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: inherit;
-            color: #333446;
-            background: white;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #333446;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .btn-save {
-            background: #333446;
-            color: white;
-            border: none;
-            padding: 13px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .btn-save:hover {
-            background: #7F8CAA;
-        }
-
-        .account-info {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #EAEFEF;
-            color: #7F8CAA;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 16px 5%;
-            }
-
-            .nav-links {
-                gap: 13px;
-            }
-
-            .profile-card {
-                padding: 20px;
-            }
-        }
-    </style>
+    
 </head>
 
 <body>
 
-<nav class="navbar">
-    <div class="logo">TokoKita</div>
 
-    <div class="nav-links">
+
+<header class="tk-header">
+    <a href="../user/dashboard.php" class="tk-brand">
+        <div class="tk-brand-icon">🛍️</div>
+        <div class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
+        </div>
+    </a>
+
+    <nav class="tk-nav">
         <a href="../user/dashboard.php">Beranda</a>
+        <a href="../user/dashboard.php">Produk</a>
         <a href="../user/keranjang.php">Keranjang</a>
         <a href="../user/pesanan_saya.php">Pesanan Saya</a>
-        <a href="index.php">Profil</a>
-        <a href="../auth/logout.php">Logout</a>
-    </div>
-</nav>
+        <a href="index.php" class="active">Profil</a>
+        <a href="../auth/logout.php" class="tk-logout">Logout</a>
+    </nav>
+</header>
 
-<div class="container">
+
+
+<div class="container profile-container">
 
     <div class="heading">
         <h1>Profil Saya</h1>

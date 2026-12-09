@@ -74,43 +74,31 @@ function rupiah($angka) {
 
     <title><?= htmlspecialchars($nama) ?> - TokoKita</title>
 
-    <link rel="stylesheet" href="../assets/style.css?v=3">
+    <link rel="stylesheet" href="../assets/style.css?v=20261209">
 </head>
 
 <body class="detail-produk-page">
 
-<header class="shop-header">
 
-    <div class="shop-navbar">
+<header class="tk-header">
+    <a href="dashboard.php" class="tk-brand">
+        <div class="tk-brand-icon">🛍️</div>
+        <div class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
+        </div>
+    </a>
 
-        <a href="dashboard.php" class="shop-brand">
-            <span class="brand-icon">T</span>
-
-            <div>
-                <strong>TokoKita</strong>
-                <small>Belanja mudah, pilihan lengkap</small>
-            </div>
-        </a>
-
-        <nav class="shop-nav">
-
-            <a href="dashboard.php">Beranda</a>
-
-            <a href="keranjang.php">Keranjang</a>
-
-            <a href="pesanan_saya.php">Pesanan Saya</a>
-
-            <a href="../profil/index.php">Profil</a>
-
-            <a href="../auth/logout.php" class="logout-link">
-                Logout
-            </a>
-
-        </nav>
-
-    </div>
-
+    <nav class="tk-nav">
+        <a href="dashboard.php">Beranda</a>
+        <a href="dashboard.php">Produk</a>
+        <a href="keranjang.php">Keranjang</a>
+        <a href="pesanan_saya.php">Pesanan Saya</a>
+        <a href="../profil/index.php">Profil</a>
+        <a href="../auth/logout.php" class="tk-logout">Logout</a>
+    </nav>
 </header>
+
 
 
 <main class="detail-container">

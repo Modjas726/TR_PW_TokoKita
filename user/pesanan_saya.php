@@ -78,206 +78,31 @@ function statusClass($status) {
 
     <link rel="stylesheet" href="../assets/style.css?v=20261209">
 
-    <style>
-        .orders-container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .orders-heading {
-            margin-bottom: 25px;
-        }
-
-        .orders-heading h2 {
-            color: #333446;
-            margin-bottom: 8px;
-        }
-
-        .orders-heading p {
-            color: #7F8CAA;
-        }
-
-        .order-card {
-            background: #fff;
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 18px rgba(0,0,0,.06);
-        }
-
-        .order-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .order-number {
-            color: #333446;
-            font-weight: 700;
-        }
-
-        .order-date {
-            color: #888;
-            font-size: 13px;
-            margin-top: 5px;
-        }
-
-        .order-status {
-            padding: 7px 13px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .status-menunggu {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .status-diproses {
-            background: #dce8ff;
-            color: #2855a3;
-        }
-
-        .status-dikirim {
-            background: #d8f0ff;
-            color: #17658c;
-        }
-
-        .status-selesai {
-            background: #d8f3df;
-            color: #23743a;
-        }
-
-        .status-dibatalkan {
-            background: #ffe0e0;
-            color: #a83232;
-        }
-
-        .order-products {
-            padding: 16px 0;
-        }
-
-        .order-product {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 10px 0;
-        }
-
-        .order-product-name {
-            color: #333446;
-            font-weight: 600;
-        }
-
-        .order-product-info {
-            color: #777;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .order-product-price {
-            color: #333446;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .order-information {
-            background: #f5f7f8;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 10px;
-            font-size: 14px;
-            color: #555;
-        }
-
-        .order-information p {
-            margin: 7px 0;
-        }
-
-        .order-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            border-top: 1px solid #eee;
-            padding-top: 18px;
-            margin-top: 15px;
-        }
-
-        .order-total-label {
-            color: #777;
-            font-size: 14px;
-        }
-
-        .order-total {
-            color: #333446;
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .empty-orders {
-            background: white;
-            padding: 50px 20px;
-            text-align: center;
-            border-radius: 14px;
-            box-shadow: 0 4px 18px rgba(0,0,0,.05);
-        }
-
-        .empty-orders h3 {
-            color: #333446;
-        }
-
-        .empty-orders p {
-            color: #777;
-        }
-
-        .btn-shop {
-            display: inline-block;
-            background: #333446;
-            color: white;
-            padding: 11px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            margin-top: 12px;
-        }
-
-        .btn-shop:hover {
-            background: #7F8CAA;
-        }
-
-        @media(max-width: 600px) {
-            .order-product {
-                flex-direction: column;
-            }
-
-            .order-bottom {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-    </style>
+    
 </head>
 
 <body>
 
-<header class="shop-header">
-    <nav class="shop-navbar">
-        <a href="dashboard.php" class="shop-brand">TokoKita</a>
 
-        <div class="shop-nav">
-            <a href="dashboard.php">Beranda</a>
-            <a href="keranjang.php">Keranjang</a>
-            <a href="pesanan_saya.php">Pesanan Saya</a>
-            <a href="../profil/index.php">Profil</a>
+<header class="tk-header">
+    <a href="dashboard.php" class="tk-brand">
+        <div class="tk-brand-icon">🛍️</div>
+        <div class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
         </div>
+    </a>
+
+    <nav class="tk-nav">
+        <a href="dashboard.php">Beranda</a>
+        <a href="dashboard.php">Produk</a>
+        <a href="keranjang.php">Keranjang</a>
+        <a href="pesanan_saya.php">Pesanan Saya</a>
+        <a href="../profil/index.php">Profil</a>
+        <a href="../auth/logout.php" class="tk-logout">Logout</a>
     </nav>
 </header>
+
 
 <main class="orders-container">
 

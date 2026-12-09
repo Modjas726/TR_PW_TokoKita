@@ -50,14 +50,21 @@ if (isset($_POST['update'])) {
         } else {
             $gambarBaru = uniqid('produk_') . '.' . $ekstensi;
 
-            if (move_uploaded_file(
-                $_FILES['gambar']['tmp_name'],
-                "../uploads/" . $gambarBaru
-            )) {
-                $gambar = $gambarBaru;
-            } else {
-                $pesan = "Upload gambar gagal!";
-            }
+            
+$folderTujuan = __DIR__ . '/../uploads/produk/';
+
+// Pastikan folder tersedia
+if (!is_dir($folderTujuan)) {
+    mkdir($folderTujuan, 0777, true);
+}
+
+if (!move_uploaded_file(
+    $_FILES['gambar']['tmp_name'],
+    $folderTujuan . $gambar
+)) {
+    $pesan = "Upload gambar gagal!";
+}
+
         }
     }
 

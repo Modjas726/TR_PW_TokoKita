@@ -8,6 +8,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
+
+
 //search keyword
 // Search keyword
 $keyword = trim($_GET['keyword'] ?? '');
@@ -74,16 +76,27 @@ $result = mysqli_stmt_get_result($stmt);
 
 <br><br>
 
-<a href="tambah_produk.php">+ Tambah Produk</a><br><br>
+<a href="tambah_produk.php" class="btn-tambah-produk">
+    + Tambah Produk
+</a><br><br>
+
 <form method="GET" action="produk.php" class="search-form">
-
-    <input type="text" name="keyword" placeholder="Cari nama produk..."
-        value="<?php echo htmlspecialchars($keyword); ?>"
+    <input
+        type="text"
+        name="keyword"
+        placeholder="Cari nama produk..."
+        value="<?= htmlspecialchars($_GET['keyword'] ?? '') ?>"
     >
-    <button type="submit">Cari</button>
-    <a href="produk.php">Reset</a>
 
-</form><br>
+    <button type="submit" class="btn-search">
+        Cari
+    </button>
+
+    <a href="produk.php" class="btn-reset">
+        Reset
+    </a>
+</form>
+<br>
 
 <table border="1" cellpadding="10" cellspacing="0">
     <tr>
@@ -118,7 +131,10 @@ $result = mysqli_stmt_get_result($stmt);
 
         <td><?php echo htmlspecialchars($produk['nama_produk']); ?></td>
 
-        <td><?php echo htmlspecialchars($produk['nama_kategori'] ?? '-'); ?></td>
+        <td>
+    <?php echo htmlspecialchars($produk['nama_kategori'] ?? '-'); ?>
+
+</td>
 
         <td>Rp <?php echo number_format($produk['harga'], 0, ',', '.'); ?></td>
 

@@ -74,6 +74,8 @@ function gambarProduk($gambar) {
     <link rel="stylesheet" href="../assets/style.css?v=20261209">
 </head>
 
+
+
 <body>
 
 <!-- NAVBAR -->
@@ -124,22 +126,21 @@ function gambarProduk($gambar) {
         </p>
 
         <!-- PENCARIAN -->
-        <form method="GET" class="search-form">
+        <form method="GET" class="search-form" id="searchForm">
+    <input
+        type="text"
+        name="search"
+        id="searchInput"
+        placeholder="Cari nama produk..."
+        value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
+    >
 
-            <input
-                type="search"
-                name="cari"
-                placeholder="Cari nama produk..."
-                value="<?= htmlspecialchars($keyword); ?>"
-            >
+    <button type="submit" class="btn-search">Cari</button>
 
-            <button type="submit">Cari</button>
-
-            <?php if ($keyword !== ''): ?>
-                <a href="dashboard.php">Reset</a>
-            <?php endif; ?>
-
-        </form>
+    <button type="button" class="btn-reset" onclick="resetSearch()">
+        Reset
+    </button>
+</form>
 
         <!-- DAFTAR PRODUK -->
         <div class="produk-grid">
@@ -228,5 +229,14 @@ function gambarProduk($gambar) {
     </p>
 </footer>
 
+<script>
+function resetSearch() {
+    const input = document.getElementById('searchInput');
+    input.value = '';
+
+    document.getElementById('searchForm').submit();
+}
+
+</script>
 </body>
 </html>

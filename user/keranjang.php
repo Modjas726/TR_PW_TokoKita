@@ -168,316 +168,33 @@ $namaUser = $_SESSION['nama'] ?? 'Pengguna';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keranjang Belanja - TokoKita</title>
+    <link rel="stylesheet" href="../assets/style.css?v=20261209">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #EAEFEF;
-            color: #333446;
-        }
-
-        .navbar {
-            background: #333446;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .nav-links a:hover {
-            color: #B8CFCE;
-        }
-
-        .container {
-            max-width: 1150px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .page-title {
-            margin-bottom: 25px;
-        }
-
-        .page-title h1 {
-            font-size: 28px;
-            margin-bottom: 7px;
-        }
-
-        .page-title p {
-            color: #7F8CAA;
-        }
-
-        .alert {
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            background: #d8eee4;
-            color: #246344;
-        }
-
-        .alert.error {
-            background: #f8dddd;
-            color: #a12d2d;
-        }
-
-        .cart-layout {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 25px;
-            align-items: start;
-        }
-
-        .cart-list,
-        .summary {
-            background: white;
-            border-radius: 13px;
-            padding: 22px;
-            box-shadow: 0 4px 15px rgba(51, 52, 70, 0.06);
-        }
-
-        .cart-list h2,
-        .summary h2 {
-            font-size: 19px;
-            margin-bottom: 20px;
-        }
-
-        .cart-item {
-            display: grid;
-            grid-template-columns: 100px 1fr auto;
-            gap: 18px;
-            align-items: center;
-            padding: 18px 0;
-            border-bottom: 1px solid #EAEFEF;
-        }
-
-        .cart-item:first-of-type {
-            padding-top: 0;
-        }
-
-        .product-image {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 10px;
-            background: #EAEFEF;
-        }
-
-        .product-name {
-            font-weight: bold;
-            margin-bottom: 8px;
-            font-size: 16px;
-        }
-
-        .product-price {
-            color: #7F8CAA;
-            margin-bottom: 8px;
-        }
-
-        .stock-info {
-            font-size: 12px;
-            color: #7F8CAA;
-        }
-
-        .stock-warning {
-            color: #c0392b;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        .quantity-form {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .quantity-form input {
-            width: 65px;
-            padding: 8px;
-            border: 1px solid #B8CFCE;
-            border-radius: 6px;
-        }
-
-        button {
-            cursor: pointer;
-            border: none;
-            border-radius: 6px;
-            padding: 9px 13px;
-            font-weight: bold;
-        }
-
-        .btn-update {
-            background: #B8CFCE;
-            color: #333446;
-        }
-
-        .btn-delete {
-            background: #f8dddd;
-            color: #a12d2d;
-            margin-top: 9px;
-        }
-
-        .item-subtotal {
-            font-weight: bold;
-            text-align: right;
-            white-space: nowrap;
-        }
-
-        .summary {
-            position: sticky;
-            top: 20px;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 15px 0;
-            color: #7F8CAA;
-        }
-
-        .summary-total {
-            border-top: 1px solid #EAEFEF;
-            padding-top: 18px;
-            margin-top: 18px;
-            color: #333446;
-            font-size: 19px;
-            font-weight: bold;
-        }
-
-        .btn-checkout {
-            display: block;
-            width: 100%;
-            background: #333446;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            padding: 14px;
-            border-radius: 8px;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-
-        .btn-checkout:hover {
-            background: #7F8CAA;
-        }
-
-        .btn-disabled {
-            background: #999;
-            cursor: not-allowed;
-        }
-
-        .btn-clear {
-            background: transparent;
-            color: #a12d2d;
-            padding: 8px 0;
-            margin-top: 12px;
-        }
-
-        .empty-cart {
-            text-align: center;
-            padding: 55px 20px;
-        }
-
-        .empty-cart .icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
-
-        .empty-cart h2 {
-            margin-bottom: 10px;
-        }
-
-        .empty-cart p {
-            color: #7F8CAA;
-            margin-bottom: 22px;
-        }
-
-        .btn-shop {
-            display: inline-block;
-            background: #333446;
-            color: white;
-            padding: 12px 22px;
-            text-decoration: none;
-            border-radius: 7px;
-        }
-
-        @media (max-width: 800px) {
-            .cart-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .summary {
-                position: static;
-            }
-        }
-
-        @media (max-width: 500px) {
-            .cart-item {
-                grid-template-columns: 75px 1fr;
-                gap: 12px;
-            }
-
-            .product-image {
-                width: 75px;
-                height: 75px;
-            }
-
-            .item-subtotal {
-                grid-column: 2;
-                text-align: left;
-            }
-
-            .navbar {
-                padding: 16px 5%;
-            }
-
-            .nav-links {
-                gap: 13px;
-            }
-        }
-    </style>
+    
 </head>
 
 <body>
 
-<nav class="navbar">
-    <div class="logo">TokoKita</div>
 
-    <div class="nav-links">
+<header class="tk-header">
+    <a href="dashboard.php" class="tk-brand">
+        <div class="tk-brand-icon">🛍️</div>
+        <div class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
+        </div>
+    </a>
+
+    <nav class="tk-nav">
         <a href="dashboard.php">Beranda</a>
         <a href="dashboard.php">Produk</a>
         <a href="keranjang.php">Keranjang</a>
         <a href="pesanan_saya.php">Pesanan Saya</a>
         <a href="../profil/index.php">Profil</a>
-        <a href="../auth/logout.php">Logout</a>
-    </div>
-</nav>
+        <a href="../auth/logout.php" class="tk-logout">Logout</a>
+    </nav>
+</header>
+
 
 <div class="container">
 

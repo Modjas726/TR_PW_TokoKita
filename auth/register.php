@@ -34,40 +34,81 @@ if (isset($_POST['register'])) {
 }
 ?>
 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrasi TokoKita</title>
-    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="../assets/style.css?v=20261209">
 </head>
-<body>
+<body class="register-page">
 
-<h2>Registrasi TokoKita</h2>
+    <div class="register-container">
 
-<p><?php echo $pesan; ?></p>
+        <div class="register-header">
+            <div class="register-logo">🛍️</div>
+            <h2>Buat Akun Baru</h2>
+            <p>Daftar untuk mulai berbelanja di TokoKita.</p>
+        </div>
 
-<form method="POST">
-    <label>Nama Lengkap</label><br>
-    <input type="text" name="nama" required><br><br>
+        <?php if ($pesan != "") { ?>
+            <div class="register-alert">
+                <?php echo htmlspecialchars($pesan); ?>
+            </div>
+        <?php } ?>
 
-    <label>Email</label><br>
-    <input type="email" name="email" required><br><br>
-    
-    <label>Nomor HP</label><br>
-    <input type="text" name="no_hp" required><br><br>
+        <form method="POST" class="register-form">
 
-    <label>Alamat</label><br>
-    <textarea name="alamat" required></textarea><br><br>
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama"
+                       placeholder="Masukkan nama lengkap"
+                       required>
+            </div>
 
-    <label>Password</label><br>
-    <input type="password" name="password" required><br><br>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email"
+                       placeholder="Masukkan email"
+                       required>
+            </div>
 
-    <button type="submit" name="register">Daftar</button>
-</form>
+            <div class="form-group">
+                <label>Nomor HP</label>
+                <input type="text" name="no_hp"
+                       placeholder="Masukkan nomor HP"
+                       required>
+            </div>
 
-<p>Sudah punya akun? <a href="login.php">Login</a></p>
+            <div class="form-group">
+                <label>Alamat</label>
+                <textarea name="alamat"
+                          placeholder="Masukkan alamat lengkap"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Minimal 6 karakter"
+                       required>
+            </div>
+
+            <button type="submit" name="register"
+                    class="register-button">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        <div class="register-footer">
+            Sudah punya akun?
+            <a href="login.php">Login sekarang</a>
+        </div>
+
+    </div>
 
 </body>
 </html>

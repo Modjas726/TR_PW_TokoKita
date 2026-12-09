@@ -233,142 +233,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buat_pesanan'])) {
     <title>Checkout - TokoKita</title>
     <link rel="stylesheet" href="../assets/style.css?v=20261209">
 
-    <style>
-        .checkout-container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .checkout-title {
-            color: #333446;
-            margin-bottom: 25px;
-        }
-
-        .checkout-layout {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 25px;
-            align-items: start;
-        }
-
-        .checkout-card {
-            background: #fff;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 18px rgba(0,0,0,.06);
-            margin-bottom: 20px;
-        }
-
-        .checkout-card h3 {
-            color: #333446;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-
-        .checkout-form label {
-            display: block;
-            font-weight: 600;
-            margin: 15px 0 7px;
-            color: #333446;
-        }
-
-        .checkout-form input,
-        .checkout-form textarea,
-        .checkout-form select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d5dadd;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font: inherit;
-        }
-
-        .checkout-form textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .checkout-item {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 14px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .checkout-item strong {
-            color: #333446;
-        }
-
-        .checkout-total {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-            font-size: 18px;
-            font-weight: 700;
-            color: #333446;
-        }
-
-        .checkout-button {
-            width: 100%;
-            border: none;
-            background: #333446;
-            color: white;
-            padding: 14px;
-            border-radius: 9px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-
-        .checkout-button:hover {
-            background: #7F8CAA;
-        }
-
-        .checkout-alert {
-            background: #fff0f0;
-            color: #a83232;
-            padding: 13px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .checkout-back {
-            color: #333446;
-            text-decoration: none;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        @media(max-width: 750px) {
-            .checkout-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    
 </head>
 <body>
 
-<header class="shop-header">
-    <nav class="shop-navbar">
-        <a href="dashboard.php" class="shop-brand">TokoKita</a>
 
-        <div class="shop-nav">
-            <a href="dashboard.php">Beranda</a>
-            <a href="keranjang.php">Keranjang</a>
-            <a href="pesanan_saya.php">Pesanan Saya</a>
-            <a href="../profil/index.php">Profil</a>
+<!-- NAVBAR SAMA SEPERTI DASHBOARD -->
+<header class="tk-header">
+
+    <a href="dashboard.php" class="tk-brand">
+        <div class="tk-brand-icon">🛍️</div>
+
+        <div class="tk-brand-name">
+            Toko<span>Kita</span>
+            <small>Belanja mudah, pilihan lengkap</small>
         </div>
+    </a>
+
+    <nav class="tk-nav">
+        <a href="dashboard.php">Beranda</a>
+        <a href="keranjang.php" class="active">Keranjang</a>
+        <a href="pesanan_saya.php">Pesanan Saya</a>
+        <a href="../profil/index.php">Profil</a>
+        <a href="../auth/logout.php" class="tk-logout">Logout</a>
     </nav>
+
 </header>
+
 
 <main class="checkout-container">
 
     <a href="keranjang.php" class="checkout-back">
-        ← Kembali
-    </a>
+    <span>←</span> Kembali
+</a>
 
     <h2 class="checkout-title">Checkout Pesanan</h2>
 
