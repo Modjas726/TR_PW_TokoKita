@@ -2486,3 +2486,185 @@ body > p:empty {
         flex-direction: column;
     }
 }
+
+
+/* FOTO PROFIL */
+
+.profile-photo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #B8CFCE;
+}
+
+.btn-change-photo {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: #333446;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-change-photo:hover {
+    background: #7F8CAA;
+    color: #FFFFFF;
+}
+
+/* MODAL KONFIRMASI KERANJANG */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 35, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 400px;
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    animation: modalMasuk 0.2s ease;
+}
+
+.modal-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #EAEFEF;
+    color: #333446;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.modal-box h3 {
+    color: #333446;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #7F8CAA;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-actions button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-batal {
+    background: #EAEFEF;
+    color: #333446;
+}
+
+.modal-ya {
+    background: #333446;
+    color: #FFFFFF;
+}
+
+.modal-ya:hover {
+    background: #7F8CAA;
+}
+
+@keyframes modalMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Sejajarkan tombol Update dan Hapus saja */
+.cart-item-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-item-actions form {
+    margin: 0;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-actions form {
+    margin: 0;
+}
+
+.quantity-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.cart-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cart-actions form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.cart-actions input[type="number"] {
+    width: 90px;
+    margin: 0;
+}
+
+.cart-actions button {
+    margin: 0;
+    white-space: nowrap;
+}

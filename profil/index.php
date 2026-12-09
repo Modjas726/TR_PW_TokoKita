@@ -78,7 +78,7 @@ if (!$user) {
 }
 
 $foto = !empty($user['foto'])
-    ? '../uploads/' . basename($user['foto'])
+    ? '../uploads/profil/' . basename($user['foto'])
     : '../assets/default-user.png';
 ?>
 
@@ -127,21 +127,29 @@ $foto = !empty($user['foto'])
 
     <div class="profile-card">
 
-        <div class="profile-header">
-            <img
-                src="<?= htmlspecialchars($foto); ?>"
-                alt="Foto Profil"
-                class="profile-photo"
-                onerror="this.src='../assets/default-user.png'"
-            >
+        
+<div class="profile-header">
+    <div class="profile-photo-wrapper">
+        <img
+            src="<?= htmlspecialchars($foto); ?>"
+            alt="Foto Profil"
+            class="profile-photo"
+            onerror="this.src='../assets/default-user.png'"
+        >
 
-            <div>
-                <h2><?= htmlspecialchars($user['nama']); ?></h2>
-                <span class="role">
-                    <?= htmlspecialchars(ucfirst($user['role'])); ?>
-                </span>
-            </div>
-        </div>
+        <a href="upload_foto.php" class="btn-change-photo">
+            Edit Profil
+        </a>
+    </div>
+
+    <div>
+        <h2><?= htmlspecialchars($user['nama']); ?></h2>
+        <span class="role">
+            <?= htmlspecialchars(ucfirst($user['role'])); ?>
+        </span>
+    </div>
+</div>
+
 
         <?php if ($pesan): ?>
             <div class="alert">
@@ -195,9 +203,7 @@ $foto = !empty($user['foto'])
                 ><?= htmlspecialchars($user['alamat'] ?? ''); ?></textarea>
             </div>
 
-            <button type="submit" class="btn-save">
-                Simpan Perubahan
-            </button>
+            
 
         </form>
 

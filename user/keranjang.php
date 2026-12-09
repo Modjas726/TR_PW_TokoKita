@@ -265,35 +265,45 @@ $namaUser = $_SESSION['nama'] ?? 'Pengguna';
                                 </div>
                             <?php endif; ?>
 
-                            <form method="POST" class="quantity-form">
-                                <input type="hidden" name="aksi" value="update">
-                                <input type="hidden" name="item_id"
-                                       value="<?= (int) $item['cart_item_id']; ?>">
+                           
+<div class="cart-actions">
 
-                                <input
-                                    type="number"
-                                    name="jumlah"
-                                    min="1"
-                                    max="<?= (int) $item['stok']; ?>"
-                                    value="<?= (int) $item['jumlah']; ?>"
-                                    required
-                                >
+    <!-- Form Update -->
+    <form method="POST" class="update-form">
+        <input type="hidden" name="aksi" value="update">
+        <input type="hidden" name="item_id"
+               value="<?= (int) $item['cart_item_id']; ?>">
 
-                                <button type="submit" class="btn-update">
-                                    Update
-                                </button>
-                            </form>
+        <input
+            type="number"
+            name="jumlah"
+            value="<?= (int) $item['jumlah']; ?>"
+            min="1"
+            max="<?= (int) $item['stok']; ?>"
+            required
+        >
 
-                            <form method="POST"
-                                  onsubmit="return confirm('Hapus produk ini dari keranjang?');">
-                                <input type="hidden" name="aksi" value="hapus">
-                                <input type="hidden" name="item_id"
-                                       value="<?= (int) $item['cart_item_id']; ?>">
+        <button type="submit" class="btn-update">
+            Update
+        </button>
+    </form>
 
-                                <button type="submit" class="btn-delete">
-                                    Hapus
-                                </button>
-                            </form>
+    <!-- Form Hapus -->
+    <form method="POST"
+          class="delete-form form-konfirmasi"
+          data-pesan="Yakin ingin menghapus produk ini dari keranjang?">
+
+        <input type="hidden" name="aksi" value="hapus">
+        <input type="hidden" name="item_id"
+               value="<?= (int) $item['cart_item_id']; ?>">
+
+        <button type="submit" class="btn-hapus">
+            Hapus
+        </button>
+    </form>
+
+</div>
+
                         </div>
 
                         <div class="item-subtotal">
@@ -304,13 +314,14 @@ $namaUser = $_SESSION['nama'] ?? 'Pengguna';
 
                 <?php endforeach; ?>
 
-                <form method="POST"
-                      onsubmit="return confirm('Yakin ingin mengosongkan seluruh keranjang?');">
-                    <input type="hidden" name="aksi" value="kosongkan">
-                    <button type="submit" class="btn-clear">
-                        Kosongkan Keranjang
-                    </button>
-                </form>
+                               <form method="POST" class="form-konfirmasi"
+      data-pesan="Yakin ingin mengosongkan seluruh keranjang?">
+    <input type="hidden" name="aksi" value="kosongkan">
+
+    <button type="submit" class="btn-clear">
+        Kosongkan Keranjang
+    </button>
+</form> 
             </div>
 
             <div class="summary">
@@ -363,6 +374,58 @@ $namaUser = $_SESSION['nama'] ?? 'Pengguna';
     <?php endif; ?>
 
 </div>
+
+<div class="modal-overlay" id="modalKonfirmasi">
+    <div class="modal-box">
+        <div class="modal-icon">!</div>
+
+        <h3>Konfirmasi</h3>
+        <p id="pesanKonfirmasi">
+            Apakah kamu yakin?
+        </p>
+
+        <div class="modal-actions">
+            <button type="button" id="btnBatal" class="modal-batal">
+                Batal
+            </button>
+
+            <button type="button" id="btnYa" class="modal-ya">
+                Ya, Lanjutkan
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+let formAktif = null;
+
+document.querySelectorAll('.form-konfirmasi').forEach(form => {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        formAktif = this;
+
+        document.getElementById('pesanKonfirmasi').textContent =
+            this.dataset.pesan;
+
+        document.getElementById('modalKonfirmasi')
+            .classList.add('show');
+    });
+});
+
+document.getElementById('btnBatal').addEventListener('click', function() {
+    document.getElementById('modalKonfirmasi')
+        .classList.remove('show');
+
+    formAktif = null;
+});
+
+document.getElementById('btnYa').addEventListener('click', function() {
+    if (formAktif) {
+        formAktif.submit();
+    }
+});
+</script>
 
 </body>
 </html>

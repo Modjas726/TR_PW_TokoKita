@@ -125,7 +125,6 @@ if (isset($_POST['upload'])) {
         <p>Gunakan foto JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB.</p>
     </div>
     <nav class="profil-nav" aria-label="Menu pengaturan profil">
-    <a class="" href="index.php"><span class="menu-icon">👤</span>Profil</a>
     <a class="" href="update_profil.php"><span class="menu-icon">✏️</span>Edit Profil</a>
     <a class="active" href="upload_foto.php"><span class="menu-icon">🖼️</span>Ganti PP</a>
     <a class="" href="ganti_password.php"><span class="menu-icon">🔒</span>Ganti Password</a>

@@ -98,7 +98,6 @@ if (isset($_POST['update'])) {
         <p>Perbarui informasi akun yang digunakan di TokoKita.</p>
     </div>
     <nav class="profil-nav" aria-label="Menu pengaturan profil">
-    <a class="" href="index.php"><span class="menu-icon">👤</span>Profil</a>
     <a class="active" href="update_profil.php"><span class="menu-icon">✏️</span>Edit Profil</a>
     <a class="" href="upload_foto.php"><span class="menu-icon">🖼️</span>Ganti PP</a>
     <a class="" href="ganti_password.php"><span class="menu-icon">🔒</span>Ganti Password</a>

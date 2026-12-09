@@ -71,7 +71,6 @@ if (isset($_POST['ganti_password'])) {
         <p>Perbarui password untuk menjaga keamanan akun.</p>
     </div>
     <nav class="profil-nav" aria-label="Menu pengaturan profil">
-    <a class="" href="index.php"><span class="menu-icon">👤</span>Profil</a>
     <a class="" href="update_profil.php"><span class="menu-icon">✏️</span>Edit Profil</a>
     <a class="" href="upload_foto.php"><span class="menu-icon">🖼️</span>Ganti PP</a>
     <a class="active" href="ganti_password.php"><span class="menu-icon">🔒</span>Ganti Password</a>
