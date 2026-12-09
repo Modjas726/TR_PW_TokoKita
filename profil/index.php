@@ -108,7 +108,6 @@ $foto = !empty($user['foto'])
 
     <nav class="tk-nav">
         <a href="../user/dashboard.php">Beranda</a>
-        <a href="../user/dashboard.php">Produk</a>
         <a href="../user/keranjang.php">Keranjang</a>
         <a href="../user/pesanan_saya.php">Pesanan Saya</a>
         <a href="index.php" class="active">Profil</a>
